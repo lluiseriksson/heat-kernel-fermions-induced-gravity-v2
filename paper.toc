@@ -1,0 +1,20 @@
+\contentsline {section}{\numberline {1}Introduction, Scope, and Summary of Version~2 Upgrades}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Division of Labor with Companion Record \texttt {ARR-2025-2SZN7M8RMR9D18W8}}{3}{subsection.1.1}%
+\contentsline {paragraph}{Scope disclaimer.}{4}{section*.2}%
+\contentsline {section}{\numberline {2}Geometric Setup, Twisted Lichnerowicz--Bochner Identity, Chiral Weyl Bundles, and Mod-8 Euclidean Reality}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Manifold, Curvature, and Action Conventions}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Twisted Clifford--Lichnerowicz--Bochner Identity and $\mathrm {Spin}^c$ Invariance}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Chiral Weyl Bundles: Exact $d \ge 4$ Equality vs.\ the $d = 2$ Anomaly Jump}{6}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Mod-8 Bott Periodicity of Euclidean Spinor Reality and the $d=4$ Majorana Pfaffian}{7}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Arbitrary-Dimension $S^d$ Dirac Spectral Tower: Odd-Sphere Termination vs.\ Even-Sphere Bernoulli Growth}{8}{section.3}%
+\contentsline {section}{\numberline {4}IR-Regularized Massive Induced Gravity, Ghost Disambiguation, and Feynman--Stueckelberg Proca Spin-1}{12}{section.4}%
+\contentsline {subsection}{\numberline {4.1}IR-Regularized Proper-Time Integral and Unified $A_1^{(\mathrm {eff})}$ Convention}{12}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Ghost Sign Disambiguation and Exact Off-Einstein Proca--Stueckelberg Spin-1}{12}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Massive Expansion and Exact Quadratic-vs.-Logarithmic Sign Inversion}{13}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Supersymmetric Multiplet Ledger and the $\mathcal {N}=1,2,4$ / MSSM Sign Dichotomy}{14}{section.5}%
+\contentsline {section}{\numberline {6}UV-Finite Sakharov--Frolov--Fursaev Induced Gravity: No-Go Theorem, Karamata Convexity Criterion, and Exact All-5-Sum-Rule Witnesses}{16}{section.6}%
+\contentsline {subsection}{\numberline {6.1}No-Go Theorem and Karamata--Jensen Convexity Sign Criterion}{17}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Softly Broken Massive $\mathcal {N}=1$ Vector Multiplets and All-5-Sum-Rule Exact Integer Witnesses}{18}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Formal Verification Boundary, Reproducibility, and Open Problems}{19}{section.7}%
+\contentsline {paragraph}{Reproducibility protocol.}{20}{section*.3}%
+\contentsline {section}{\numberline {8}Conclusion}{21}{section.8}%

@@ -1,0 +1,50 @@
+import HeatKernelFermions
+
+open HeatKernelFermions
+
+#print axioms q_add_comm
+#print axioms q_mul_comm
+#print axioms q_add_assoc
+#print axioms q_mul_add
+#print axioms q_pos_mul_pos
+#print axioms clifford_d4_anticommutator
+#print axioms chiral_trace_vanishing_d4_vs_d2_jump
+#print axioms lichnerowicz_scalar_curvature_shift
+#print axioms clifford_sphere_contraction_identity
+#print axioms fermionic_sign_flip_dirac_d4
+#print axioms weyl_majorana_halving_d4
+#print axioms dirac_a1_general_dim
+#print axioms bott_mod8_majorana_classification
+#print axioms sumSq_formula
+#print axioms e1_even_sphere_closed_form
+#print axioms sumOddSq_formula
+#print axioms e1_odd_sphere_closed_form
+#print axioms sd_a1_universal_cancellation
+#print axioms sumFourth_formula
+#print axioms e2_even_sphere_closed_form
+#print axioms sumOddFourth_formula
+#print axioms e2_odd_sphere_closed_form
+#print axioms sd_a2_geometric_equals_spectral
+#print axioms sd_odd_a2_vanishes_at_d3
+#print axioms sd_even_bernoulli_d2_d4_exact
+#print axioms ghost_sign_disambiguation
+#print axioms proca_stueckelberg_a1_exact
+#print axioms massive_a2_cross_term_sign_inversion
+#print axioms scalar_sign_examples_complete
+#print axioms massive_proca_vs_dirac_balance
+#print axioms proca_unique_minimal_uv_cancel
+#print axioms n1_chiral_multiplet_a1
+#print axioms n1_vector_multiplet_a1
+#print axioms n1_massive_vector_multiplet_a1
+#print axioms n2_hyper_and_vector_a1
+#print axioms n4_sym_multiplet_a1
+#print axioms n1_susy_sign_dichotomy_and_wall
+#print axioms mssm_exact_thresholds
+#print axioms uv_finite_no_go_minimal_massless_gauge
+#print axioms massive_n1_equal_mean_collapse
+#print axioms massive_n1_two_copy_str_m4_diophantine
+#print axioms witness_minimal_uv_finite_positive_sum_rules
+#print axioms witness_minimal_uv_finite_positive_sign
+#print axioms witness_minimal_uv_finite_negative_sum_rules
+#print axioms witness_minimal_uv_finite_negative_sign
+#print axioms witness_frolov_fursaev_all5_positive

@@ -1,0 +1,899 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,left=1.18in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Str}{\mathrm{Str}}
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\Pf}{\mathrm{Pf}}
+\newcommand{\Vol}{\mathrm{Vol}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Spinc}{\mathrm{Spin}^c}
+\newcommand{\Aeff}{A_1^{(\mathrm{eff})}}
+\newcommand{\Gind}{G_{\mathrm{ind}}}
+\newcommand{\Gfin}{G_{\mathrm{ind}}^{\mathrm{finite}}}
+
+\title{\textbf{Heat Kernel, Fermions, and the Sign of Induced Gravity:\\[2pt]
+Twisted Spinors, Arbitrary-Dimension $S^d$ Spectral Towers, Supersymmetric Multiplets, and UV-Finite Mass Sum Rules}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 9, 2026 (Version 2; Canonical Record \href{https://airr.science/papers/ARR-2025-6D5NJKE4WT856RS8/}{\texttt{ARR-2025-6D5NJKE4WT856RS8}})}
+
+\begin{document}
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \put(22,70){%
+      \rotatebox{90}{%
+        \textcolor[rgb]{0.12,0.24,0.48}{%
+          \fontsize{14}{14}\selectfont\sffamily\bfseries
+          AIRR.SCIENCE \enspace$\cdot$\enspace ARR-2025-6D5NJKE4WT856RS8 v2 \enspace[Relativity and Cosmology]\enspace 2026-12-09%
+        }%
+      }%
+    }%
+  }%
+}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, formally verified Version~2 upgrade of the Euclidean one-loop induced-gravity heat-kernel study \texttt{ARR-2025-6D5NJKE4WT856RS8}, establishing five mathematically distinct theorem packages focused on spinor geometry, arbitrary-dimension spectral towers, massive and Proca fields, supersymmetric multiplets, and ultraviolet-finite mass sum rules.
+First, on any smooth closed Riemannian $d$-manifold ($d \ge 2$) with a $\Spin$ or $\Spinc$ structure (including non-spin manifolds such as $\C\mathbb{P}^2$), we give a complete derivation of the twisted Clifford--Lichnerowicz--Bochner identity $-D_A^2 = -\nabla^2 + \tfrac{1}{4}R\cdot\Id - \tfrac{1}{2}F_{\mu\nu}\gamma^{\mu\nu}$, prove that the chiral Weyl Laplacians $P_\pm = D_\pm^\dagger D_\pm$ satisfy $a_1(P_+) = a_1(P_-)$ identically for all even $d \ge 4$ even with arbitrary gauge curvature $F_{\mu\nu}$ while exhibiting an exact Atiyah--Singer jump $\tr(\gamma_*\gamma^{01}) = 2i \neq 0$ at $d=2$, and classify Euclidean Majorana reality modulo~$8$ to justify the $d=4$ Osterwalder--Schrader Pfaffian halving rule.
+Second, from the exact Camporesi--Higuchi Dirac spectrum on the unit round sphere $S^d$ for arbitrary $d \ge 2$, we prove the universal elementary-symmetric cancellation $e_1(S^d) = d(d-1)(d-2)/24 \implies a_1(S^d,-D_E^2)/\rk(S) = -d(d-1)/12$, establish an \emph{Odd-Sphere Termination vs.\ Even-Sphere Bernoulli Growth Duality} proving $a_k(S^{2m+1},-D_E^2) = 0$ identically for all $k \ge m+1$ contrasted with an exact non-terminating Bernoulli tower on $S^{2m}$, and prove the universal closed-form identity $a_2(S^d,-D_E^2)/\rk(S) = d(d-1)(d-3)(5d+2)/1440$ matching the geometric Gilkey--Vassilevich invariant for all $d \ge 2$ and the $11/90$ Christensen--Duff $4$D Dirac trace anomaly.
+Third, we disambiguate Version~1's Faddeev--Popov ghost trace sign notation, prove that massive spin-$1$ Proca fields in Feynman--Stueckelberg gauge yield $\Aeff(\mathrm{Proca}) = -1/2$ on arbitrary closed $4$-manifolds without Einstein restrictions, and prove the exact sign inversion between proper-time $O(\Lambda^2)$ and logarithmic $O(m^2\ln(\Lambda^2/m^2))$ (and dimensional-regularization) induced gravity.
+Fourth, we classify all $D=4$ $\mathcal{N}=1,2,4$ supersymmetric multiplets---highlighting the minimal-scalar cancellation $\Aeff = -\xi$ for massive $\mathcal{N}=1$ vector multiplets---prove the $\mathcal{N}=1$ phase boundary $\xi_{\mathrm{crit}} = \tfrac{1}{4}(1 - N_V/N_C)$ with an unconditional negative-gravity wall at $\xi \ge 1/4$, and determine the exact MSSM thresholds $\xi_{\mathrm{crit}} = 37/196$ ($N_C=49$) and $5/26$ ($N_C=52$).
+Fifth, we prove a no-go theorem forbidding UV-finite Sakharov induced gravity when all scalars satisfy $\xi_s \le 1/6$ and all gauge bosons are massless, establish a Karamata--Jensen convexity sign criterion for $\Gfin$, and construct three exact integer-certified all-five-sum-rule witnesses ($\Str(1)=\Str(m^2)=\Str(m^4)=\sum\Aeff=\sum\Aeff m^2=0$) proving that both $\Gfin > 0$ and $\Gfin < 0$ are realized at purely minimal coupling $\xi=0$ via softly broken massive $\mathcal{N}=1$ vector multiplets ($2^{28}\cdot 3^{15}\cdot 7^7 > 5^{30}$ and $17^{34} < 2^{12}\cdot 3^{90}$), alongside a skewness-driven Frolov--Fursaev positive witness at $\xi=1/4$ ($11^{44} > 3^9\cdot 5^{20}\cdot 19^{19}$).
+All 46 algebraic, Clifford-matrix, Faulhaber/Newton, supersymmetric, and integer-witness theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 \texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), cross-checked by an AST-audited zero-float SymPy suite (6 suites, 8/8 \texttt{pytest -W error}), and archived at \url{https://github.com/lluiseriksson/heat-kernel-fermions-induced-gravity-v2}.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction, Scope, and Summary of Version~2 Upgrades}
+\label{sec:intro}
+
+In Sakharov's induced-gravity framework~\cite{Sakharov1967,Adler1982,Visser2002}, integrating out one-loop quantum matter fields on a smooth curved background $(M,g)$ generates a local Einstein--Hilbert curvature term proportional to $\int_M \sqrt{g}\,R$ in the Euclidean effective action~$W[g]$.
+Extracting the sign of the induced Newton constant~$\Gind$ is notoriously sensitive to four interlocking sign conventions: the Riemann curvature convention, the Euclidean Einstein--Hilbert sign, the positive versus negative Laplacian, and the Lichnerowicz--Weitzenb\"ock endomorphism for spinors~\cite{Lichnerowicz1963,Gilkey1995,Vassilevich2003,Avramidi2000}.
+
+Version~1 of this record (\texttt{ARR-2025-6D5NJKE4WT856RS8}) functioned as a brief 5-page technical appendix aligning those sign conventions in $D=4$ Feynman gauge.
+While its seven-row $D=4$ species ledger and sign examples were algebraically correct, hostile model audits of Version~1 identified six substantive deficiencies:
+(i)~absence of original research theorems beyond standard textbook heat-kernel formulas~\cite{Gilkey1995,Vassilevich2003};
+(ii)~omission of the explicit Clifford algebra contraction in Lichnerowicz's identity and of proper derivations for Weyl chiral bundles and Euclidean Majorana Pfaffians;
+(iii)~omission of global regularity hypotheses (closedness $\partial M = \emptyset$, $\Spin/\Spinc$ structure, and IR regularization of massless zero/negative modes);
+(iv)~conflation of the $O(\Lambda^2)$ cosmological mass term with the $O(m^2\ln\Lambda^2)$ mass-curvature cross-term in $a_2$, together with a sign-notation ambiguity in Section~5 writing $\tr\,a_{1,R}^{(\mathrm{gh})} = -\tfrac{1}{3}R$ instead of $+\tfrac{1}{3}R$ before the Faddeev--Popov minus sign in $W_{\mathrm{gh}} = -\ln\det P_{\mathrm{gh}}$;
+(v)~omission of scheme/regulator dependence (such as vanishing $\Lambda^2$ divergences in dimensional regularization) and of embedded, reproducible verification code; and
+(vi)~bibliographic and version-label hygiene defects (non-load-bearing self-citations and a v1/v2 title-page mismatch).
+
+\subsection{Division of Labor with Companion Record \texttt{ARR-2025-2SZN7M8RMR9D18W8}}
+A companion study in the same sovereign archive, \texttt{ARR-2025-2SZN7M8RMR9D18W8}~\cite{Eriksson2026HeatKernelGauge}, addresses the \emph{bosonic, gauge-fixing, and UV-regulator} side of induced gravity: 16-tuple sign-convention covariance, global non-Einstein Hodge diagonalization of $R_\xi$-gauge Maxwell operators $P_{1,\alpha}$ yielding $\Aeff(D,\alpha) = (D-9+\alpha^{D/2-1})/6$, exact $S^4$ bosonic/gauge Euler--Maclaurin towers, Hermite--Genocchi Pauli--Villars regulator positivity vs.\ sign-inverting counterexamples, and Standard Model non-SUSY thresholds.
+To avoid duplication, we cite~\cite{Eriksson2026HeatKernelGauge} canonically for $R_\xi$-gauge artifacts ($\alpha \neq 1$), massless zero-mode decoupling, and Pauli--Villars regulator profiles, while making the present Version~2 of \texttt{ARR-2025-6D5NJKE4WT856RS8} a completely independent, self-contained monograph on five distinct mathematical-physics pillars:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Twisted Spinors, Chiral Weyl Bundles, and Mod-8 Euclidean Majorana Classification (Section~\ref{sec:clifford}):} Explicit Clifford derivation of the twisted Lichnerowicz--Bochner identity, $\Spinc$ invariance of $a_1$ (covering non-spin manifolds such as $\C\mathbb{P}^2$), exact chiral $a_1(P_+)=a_1(P_-)$ equality for all even $d \ge 4$ contrasted with the $d=2$ Atiyah--Singer anomaly jump, and the mod-8 Bott classification justifying the $d=4$ Osterwalder--Schrader Pfaffian prescription.
+  \item \textbf{Arbitrary-Dimension $S^d$ Dirac Spectral Tower (Section~\ref{sec:sphere}):} Exact elementary-symmetric factorization of the Camporesi--Higuchi spectrum on $S^d$ for \emph{all} $d \ge 2$, universal $(d-2)$ cancellation for $a_1$, exact \emph{Odd-Sphere Termination} ($a_k(S^{2m+1})=0$ for $k \ge m+1$) contrasted with the non-terminating \emph{Even-Sphere Bernoulli Tower}, and universal closed-form proof of $a_2(S^d,-D_E^2)/\rk(S) = d(d-1)(d-3)(5d+2)/1440$.
+  \item \textbf{IR-Regularized Massive Induced Gravity, Ghost Disambiguation, and Feynman--Stueckelberg Proca Spin-1 (Section~\ref{sec:massive}):} Explicit resolution of Version~1's ghost trace notation, off-Einstein proof of $\Aeff(\mathrm{Proca}) = -1/2$, and exact sign inversion between $O(\Lambda^2)$ and $O(m^2\ln(\Lambda^2/m^2))$ (and dimensional-regularization) induced gravity.
+  \item \textbf{Supersymmetric Multiplet Ledger and MSSM Sign Dichotomy (Section~\ref{sec:susy}):} Complete $D=4$ $\mathcal{N}=1,2,4$ multiplet classification, the $\xi \ge 1/4$ negative-gravity wall, and exact MSSM critical couplings ($\xi_{\mathrm{crit}} = 37/196$ without $\nu_R$; $5/26$ with $3\nu_R$).
+  \item \textbf{UV-Finite Sakharov--Frolov--Fursaev Induced Gravity (Section~\ref{sec:uvfinite}):} Minimal-scalar/unbroken-gauge No-Go Theorem, Karamata--Jensen strict convexity sign theorem, equal-mean collapse and $\delta_S^2 + 3\delta_V^2 = 4\delta_F^2$ Diophantine law for softly broken massive $\mathcal{N}=1$ vector multiplets, and three exact integer-certified all-five-sum-rule witnesses realizing both $\Gfin > 0$ and $\Gfin < 0$ at purely minimal coupling $\xi=0$ as well as skewness-driven $\Gfin > 0$ at $\xi=1/4$.
+\end{enumerate}
+
+\paragraph{Scope disclaimer.}
+Like Version~1, this work is a rigorous one-loop semiclassical heat-kernel and spectral-geometry analysis on fixed smooth curved backgrounds. It does not construct a UV completion of quantum gravity, does not include graviton loops or interacting higher-loop diagrams, and does not claim a physical prediction for the observed Newton constant $G_{\mathrm{phys}}$. Contextual links to the companion operational-locality series~\cite{Eriksson2026AQFT,Eriksson2026HeisenbergCut} are non-load-bearing; every theorem proved here is mathematically self-contained.
+
+\section{Geometric Setup, Twisted Lichnerowicz--Bochner Identity, Chiral Weyl Bundles, and Mod-8 Euclidean Reality}
+\label{sec:clifford}
+
+\subsection{Manifold, Curvature, and Action Conventions}
+
+Throughout this paper, unless explicitly noted otherwise, $(M,g)$ denotes a smooth, compact, connected, oriented Riemannian $d$-manifold without boundary ($\partial M = \emptyset$, $d \ge 2$).
+We fix the Wald/MTW Riemann tensor convention: in local coordinates,
+\begin{equation}
+  R^a{}_{bcd} = \partial_c \Gamma^a_{bd} - \partial_d \Gamma^a_{bc} + \Gamma^a_{ce}\Gamma^e_{bd} - \Gamma^a_{de}\Gamma^e_{bc},
+  \qquad R_{bd} = R^a{}_{bad}, \qquad R = g^{bd} R_{bd},
+  \label{eq:curvature-conv}
+\end{equation}
+so that $[\nabla_c, \nabla_d] V^a = R^a{}_{bcd} V^b$ and the unit round $d$-sphere $S^d$ has constant sectional curvature $+1$, $R_{abcd} = g_{ac}g_{bd} - g_{ad}g_{bc}$, $R_{bd} = (d-1)g_{bd}$, and scalar curvature $R(S^d) = d(d-1) > 0$.
+
+In Euclidean signature $(+,\dots,+)$, we fix the Einstein--Hilbert action to be
+\begin{equation}
+  S_E^{\mathrm{EH}}[g] = -\frac{1}{16\pi G}\int_M d^d x \sqrt{g}\, R,
+  \label{eq:SE-EH}
+\end{equation}
+obtained from the Lorentzian action $S_L^{\mathrm{EH}} = +\frac{1}{16\pi G}\int \sqrt{-g}\,R$ in signature $(-,+,\dots,+)$ via $S_E = -i S_L$.
+Let $\nabla^2 \equiv g^{\mu\nu}\nabla_\mu\nabla_\nu$ denote the connection Laplacian acting on sections of a Hermitian vector bundle $\mathcal{V} \to M$ with metric-compatible connection~$\nabla$.
+Because $\partial M = \emptyset$, integration by parts yields $\int_M \langle \phi, -\nabla^2 \phi\rangle\,\mathrm{d}\mu_g = \int_M \|\nabla\phi\|^2\,\mathrm{d}\mu_g \ge 0$, so $-\nabla^2$ is essentially self-adjoint and non-negative on $L^2(M,\mathcal{V})$.
+A \emph{minimal Laplace-type operator} has the canonical form
+\begin{equation}
+  P = -\nabla^2 + X(x) = -\nabla^2 - E(x),
+  \label{eq:laplace-type}
+\end{equation}
+where $X = -E \in \Gamma(\mathrm{End}(\mathcal{V}))$ is a smooth bundle endomorphism.
+By the Gilkey--Seeley--DeWitt theorem~\cite{Gilkey1995,Vassilevich2003}, for any closed $d$-manifold $(M,g)$ the heat trace admits a small-$s$ asymptotic expansion as $s \to 0^+$:
+\begin{equation}
+  \Tr_{L^2(M,\mathcal{V})}\, e^{-s P} \sim \frac{1}{(4\pi s)^{d/2}} \sum_{k=0}^\infty s^k \int_M d^d x \sqrt{g}\, a_k(x, P),
+  \label{eq:hk-expansion}
+\end{equation}
+with local trace densities
+\begin{align}
+  a_0(x, P) &= \tr_{\mathcal{V}}(\Id), \label{eq:a0-def} \\
+  a_1(x, P) &= \tr_{\mathcal{V}}\!\left(\tfrac{1}{6} R\cdot\Id - X\right) = \tr_{\mathcal{V}}\!\left(\tfrac{1}{6} R\cdot\Id + E\right), \label{eq:a1-def} \\
+  a_2(x, P) &= \frac{1}{360}\tr_{\mathcal{V}}\!\Big(60 E_{;\mu}{}^{\mu} + 60 R E + 180 E^2 + 30 \Omega_{\mu\nu}\Omega^{\mu\nu}
+               + (12 R_{;\mu}{}^{\mu} + 5 R^2 - 2 R_{\mu\nu}R^{\mu\nu} + 2 R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma})\Id\Big),
+  \label{eq:a2-def}
+\end{align}
+where $\Omega_{\mu\nu} = [\nabla_\mu, \nabla_\nu] \in \Gamma(\Lambda^2 T^*M \otimes \mathrm{End}(\mathcal{V}))$ is the bundle curvature.
+
+\begin{remark}[Boundary restriction $\partial M = \emptyset$]
+\label{rem:boundary}
+The expansion~\eqref{eq:hk-expansion} in integer powers $s^k$ and the absence of Gibbons--Hawking--York extrinsic-curvature contributions rely strictly on $\partial M = \emptyset$. When $\partial M \neq \emptyset$, half-integer powers $s^{k/2}$ appear beginning at $a_{1/2} \propto \int_{\partial M}\mathrm{d}\sigma$, integration by parts in $D_E^\dagger = -D_E$ requires admissible boundary conditions (e.g.\ chiral MIT bag or Atiyah--Patodi--Singer spectral conditions), and $a_1$ acquires a boundary integral proportional to the trace of the extrinsic curvature $\int_{\partial M} K\,\mathrm{d}\sigma$~\cite{Vassilevich2003}. All bulk induced-gravity coefficients in this paper therefore assume $\partial M = \emptyset$.
+\end{remark}
+
+\subsection{Twisted Clifford--Lichnerowicz--Bochner Identity and $\Spinc$ Invariance}
+
+Assume $(M,g)$ admits a spin structure (equivalently, its second Stiefel--Whitney class vanishes: $w_2(TM) = 0 \in H^2(M;\Z_2)$) with complex spinor bundle $S \to M$ of rank $\rk(S) = 2^{\lfloor d/2\rfloor}$, or more generally a $\Spinc$ structure (which exists whenever $w_2(TM)$ lifts to an integral class $c_1(L) \in H^2(M;\Z)$, covering every almost-complex or orientable $4$-manifold, including the non-spin manifold $\C\mathbb{P}^2$~\cite{LawsonMichelsohn1989}).
+Let $V \to M$ be an auxiliary Hermitian vector bundle of rank $r = \rk(V)$ equipped with a unitary connection $\nabla^V = d + A$ (combining any gauge bundle and, in the $\Spinc$ case, the $U(1)$ determinant line bundle $L^{1/2}$) with anti-Hermitian curvature $F_{\mu\nu} = [\nabla_\mu^V, \nabla_\nu^V]$.
+
+In a local orthonormal frame $\{e_a\}_{a=1}^d$, the Euclidean Clifford generators $\{\gamma^a\}$ act on $S$ as Hermitian matrices ($(\gamma^a)^\dagger = \gamma^a$) obeying
+\begin{equation}
+  \{\gamma^a, \gamma^b\} = \gamma^a\gamma^b + \gamma^b\gamma^a = 2\delta^{ab}\Id,
+  \qquad \gamma^{ab} \equiv \tfrac{1}{2}[\gamma^a, \gamma^b].
+  \label{eq:clifford-rel}
+\end{equation}
+On $\mathcal{V} = S \otimes V$, the twisted Dirac operator is $D_A = \gamma^\mu \nabla_\mu$ with $\nabla_\mu = \nabla_\mu^S \otimes \Id_V + \Id_S \otimes \nabla_\mu^V$.
+Since $\nabla_\mu \gamma^\nu = 0$, $(\gamma^\mu)^\dagger = \gamma^\mu$, and $\partial M = \emptyset$, integration by parts gives $D_A^\dagger = -D_A$ (skew-adjoint), so $-D_A^2 = D_A^\dagger D_A \ge 0$ is non-negative and self-adjoint.
+
+\begin{theorem}[Twisted Clifford--Lichnerowicz--Bochner Identity and $\Spinc$ Invariance of $a_1$]
+\label{thm:lichnerowicz-twisted}
+On any closed Riemannian $d$-manifold ($d \ge 2$) equipped with a $\Spin$ or $\Spinc$ bundle $S \otimes V$ of rank $\rk(S)\cdot\rk(V)$ and unitary curvature $F_{\mu\nu} = [\nabla_\mu^V, \nabla_\nu^V]$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item The spinor curvature is $\Omega_{\mu\nu}^S = \tfrac{1}{4} R_{\mu\nu\rho\sigma}\gamma^{\rho\sigma}$ and obeys the exact algebraic Clifford contraction
+  \begin{equation}
+    R_{\mu\nu\rho\sigma}\,\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma = -2 R \cdot \Id_S.
+    \label{eq:clifford-contraction}
+  \end{equation}
+  \item The squared twisted Dirac operator satisfies the exact Laplace-type identity
+  \begin{equation}
+    -D_A^2 = -\nabla^2 + \frac{1}{4} R \cdot \Id_{S\otimes V} - \frac{1}{2} F_{\mu\nu}\,\gamma^{\mu\nu},
+    \label{eq:twisted-lichnerowicz}
+  \end{equation}
+  so $X_A = \tfrac{1}{4}R\cdot\Id - \tfrac{1}{2}F_{\mu\nu}\gamma^{\mu\nu}$.
+  \item Because $\tr_S(\gamma^{\mu\nu}) = 0$ identically for all $d \ge 2$, the gauge (or $\Spinc$) curvature $F_{\mu\nu}$ drops completely out of $a_1(x, -D_A^2)$:
+  \begin{equation}
+    a_1(x, -D_A^2) = \rk(S)\,\rk(V)\!\left(\frac{1}{6} - \frac{1}{4}\right) R = -\frac{2^{\lfloor d/2\rfloor}\,\rk(V)}{12}\, R.
+    \label{eq:twisted-a1}
+  \end{equation}
+  In particular, a $\Spinc$ Dirac operator on a non-spin manifold such as $\C\mathbb{P}^2$ yields the exact same local $a_1$ scalar-curvature density per spinor component as an untwisted spin Dirac operator.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $[\nabla_\mu,\nabla_\nu]V^\rho = R^\rho{}_{\sigma\mu\nu}V^\sigma$, the Levi--Civita curvature acts on covectors by $([\nabla_\mu,\nabla_\nu]^{\mathrm{LC}}\gamma)_\lambda = -R^\rho{}_{\lambda\mu\nu}\gamma_\rho$. Compatibility with parallel Clifford multiplication ($\nabla_\mu \gamma_\lambda = 0$) therefore requires $[\Omega_{\mu\nu}^S, \gamma_\lambda] = +R^\rho{}_{\lambda\mu\nu}\gamma_\rho = R_{\rho\lambda\mu\nu}\gamma^\rho$. Using $[\gamma^{\rho\sigma}, \gamma_\lambda] = 2(\delta^\sigma_\lambda\gamma^\rho - \delta^\rho_\lambda\gamma^\sigma)$ from~\eqref{eq:clifford-rel} together with pair symmetry $R_{\mu\nu\rho\lambda} = R_{\rho\lambda\mu\nu}$ and antisymmetry $R_{\mu\nu\lambda\sigma} = -R_{\mu\nu\sigma\lambda}$, one verifies directly that $\Omega_{\mu\nu}^S = \tfrac{1}{4} R_{\mu\nu\rho\sigma}\gamma^{\rho\sigma}$ satisfies
+$[\Omega_{\mu\nu}^S, \gamma_\lambda] = \tfrac{1}{4}R_{\mu\nu\rho\sigma}(2\delta^\sigma_\lambda\gamma^\rho - 2\delta^\rho_\lambda\gamma^\sigma) = R_{\mu\nu\rho\lambda}\gamma^\rho = R_{\rho\lambda\mu\nu}\gamma^\rho$, confirming the exact coefficient $+1/4$.
+To prove~\eqref{eq:clifford-contraction}, note that by the first algebraic Bianchi identity $R_{\mu\nu\rho\sigma} + R_{\mu\rho\sigma\nu} + R_{\mu\sigma\nu\rho} = 0$, the totally antisymmetric part of $R_{\mu\nu\rho\sigma}$ vanishes.
+Expanding $\gamma^\nu\gamma^\rho\gamma^\sigma$ into its totally antisymmetric 3-form part $\gamma^{[\nu\rho\sigma]}$ plus lower-rank contractions using~\eqref{eq:clifford-rel}:
+\begin{equation}
+  \gamma^\nu\gamma^\rho\gamma^\sigma = \gamma^{[\nu\rho\sigma]} + g^{\nu\rho}\gamma^\sigma - g^{\nu\sigma}\gamma^\rho + g^{\rho\sigma}\gamma^\nu.
+  \label{eq:gamma3-decomp}
+\end{equation}
+Contracting with $R_{\mu\nu\rho\sigma}$ eliminates $\gamma^{[\nu\rho\sigma]}$ (by the first Bianchi identity) and $g^{\rho\sigma}\gamma^\nu$ (by antisymmetry $R_{\mu\nu\rho\sigma}=-R_{\mu\nu\sigma\rho}$).
+The remaining two terms give
+\begin{equation}
+  R_{\mu\nu\rho\sigma}\gamma^\nu\gamma^\rho\gamma^\sigma
+  = R_{\mu\nu}{}^{\nu}{}_{\sigma}\gamma^\sigma - R_{\mu\nu\rho}{}^{\nu}\gamma^\rho
+  = (-R_{\mu\sigma} - R_{\mu\sigma})\gamma^\sigma = -2 R_{\mu\sigma}\gamma^\sigma,
+\end{equation}
+since $R_{\mu\nu\rho}{}^\nu = R^\nu{}_{\rho\mu\nu} = R_{\mu\rho}$ in convention~\eqref{eq:curvature-conv}.
+Left-multiplying by $\gamma^\mu$ and symmetrizing via $\gamma^\mu\gamma^\sigma = \tfrac{1}{2}\{\gamma^\mu,\gamma^\sigma\} + \gamma^{\mu\sigma} = g^{\mu\sigma}\Id + \gamma^{\mu\sigma}$ (the antisymmetric part drops against symmetric $R_{\mu\sigma}$) yields $R_{\mu\nu\rho\sigma}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma = -2 R_{\mu\sigma} g^{\mu\sigma}\Id = -2 R\cdot\Id$.
+
+(b) Expanding $D_A^2 = \gamma^\mu\gamma^\nu\nabla_\mu\nabla_\nu$ into symmetric and antisymmetric parts gives
+\begin{equation}
+  D_A^2 = \frac{1}{2}\{\gamma^\mu,\gamma^\nu\}\nabla_\mu\nabla_\nu + \frac{1}{2}\gamma^{\mu\nu}[\nabla_\mu,\nabla_\nu]
+        = \nabla^2 + \frac{1}{2}\gamma^{\mu\nu}(\Omega_{\mu\nu}^S + F_{\mu\nu}).
+\end{equation}
+By~\eqref{eq:clifford-contraction}, $\tfrac{1}{2}\gamma^{\mu\nu}\Omega_{\mu\nu}^S = \tfrac{1}{8} R_{\mu\nu\rho\sigma}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma = -\tfrac{1}{4} R\cdot\Id$, so $D_A^2 = \nabla^2 - \tfrac{1}{4}R\cdot\Id + \tfrac{1}{2}F_{\mu\nu}\gamma^{\mu\nu}$, which is~\eqref{eq:twisted-lichnerowicz}.
+
+(c) For $\mu \neq \nu$, $\tr_S(\gamma^\mu\gamma^\nu) = \tr_S(\gamma^\nu\gamma^\mu)$ by cyclicity of the trace, whereas $\{\gamma^\mu,\gamma^\nu\}=0$ implies $\tr_S(\gamma^\mu\gamma^\nu) = -\tr_S(\gamma^\nu\gamma^\mu)$, hence $\tr_S(\gamma^{\mu\nu}) = 0$.
+Substituting $X_A$ into~\eqref{eq:a1-def} gives $a_1(x,-D_A^2) = \tr_{S\otimes V}((\tfrac{1}{6}-\tfrac{1}{4})R\cdot\Id + \tfrac{1}{2}F_{\mu\nu}\gamma^{\mu\nu}) = -\tfrac{1}{12}\rk(S)\rk(V)R$.
+\end{proof}
+
+\subsection{Chiral Weyl Bundles: Exact $d \ge 4$ Equality vs.\ the $d = 2$ Anomaly Jump}
+
+Version~1 assigned $\Aeff(\mathrm{Weyl}) = +\tfrac{1}{6}$ in $D=4$ merely by halving the Dirac entry, without analyzing chiral bundle operators or checking whether background gauge twists break chiral symmetry in~$a_1$.
+In any even dimension $d = 2m$, the chirality operator
+\begin{equation}
+  \gamma_* \equiv (-i)^m \gamma^1 \gamma^2 \cdots \gamma^{2m}
+  \label{eq:chirality-op}
+\end{equation}
+is Hermitian, satisfies $\gamma_*^2 = \Id$ and $\{\gamma_*, \gamma^\mu\} = 0$, and splits $S = S_+ \oplus S_-$ via projectors $\Pi_\pm = \tfrac{1}{2}(\Id \pm \gamma_*)$ of rank $2^{m-1}$.
+Because $D_A$ anticommutes with $\gamma_*$, it maps $D_+ : \Gamma(S_+\otimes V) \to \Gamma(S_-\otimes V)$ and $D_- = -D_+^\dagger : \Gamma(S_-\otimes V) \to \Gamma(S_+\otimes V)$, while $-D_A^2$ is block-diagonal:
+\begin{equation}
+  -D_A^2 = P_+ \oplus P_-, \qquad P_+ = D_+^\dagger D_+ \text{ on } S_+\otimes V, \qquad P_- = D_-^\dagger D_- \text{ on } S_-\otimes V.
+\end{equation}
+A massless Euclidean Weyl fermion is defined by the chiral operator $D_+$, whose modulus is $|\det D_+| = \det^{1/2}(P_+)$ (while its phase carries the chiral anomaly, which does not enter the local parity-even $a_1$ curvature density).
+
+\begin{theorem}[Chiral Weyl Equality for Even $d \ge 4$ and Exact $d = 2$ Anomaly Jump]
+\label{thm:weyl-chiral}
+Let $d = 2m$ be even and let $P_\pm = (-D_A^2)|_{S_\pm\otimes V}$ on a closed $\Spin/\Spinc$ $d$-manifold twisted by a unitary bundle $V$ with curvature $F_{\mu\nu}$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item For every even $d \ge 4$, $\tr_S(\gamma_*\cdot\Id) = 0$ and $\tr_S(\gamma_*\gamma^{\mu\nu}) = 0$ identically for all $\mu,\nu$. Consequently,
+  \begin{equation}
+    a_0(x, P_+) = a_0(x, P_-) = 2^{m-1}\rk(V), \qquad
+    a_1(x, P_+) = a_1(x, P_-) = -\frac{2^{m-1}\rk(V)}{12}\, R,
+    \label{eq:chiral-equal-d4}
+  \end{equation}
+  even in the presence of arbitrary background gauge curvature $F_{\mu\nu}$. In $d=4$ with $\rk(V)=1$, the fermionic sign flip $W_{\mathrm{Weyl}}^{\mathrm{mod}} = -\tfrac{1}{2}\ln\det P_+$ (IR-regulated; Section~\ref{sec:massive}) yields $\Aeff(\mathrm{Weyl}) = -(-2/12) = +\tfrac{1}{6}$ rigorously.
+  \item At $d = 2$, $\tr_S(\gamma_*\cdot\Id) = 0$ still holds, so untwisted ($F=0$) chiral bundles satisfy $a_1(P_+) = a_1(P_-) = -\tfrac{1}{12}R$; however, $\tr_S(\gamma_*\gamma^{01}) = 2i \neq 0$, producing an exact twisted chiral asymmetry
+  \begin{equation}
+    a_1(x, P_+) - a_1(x, P_-) = \tr_{S\otimes V}\!\left(\gamma_*\,\tfrac{1}{2} F_{\mu\nu}\gamma^{\mu\nu}\right) = 2i\,\tr_V(F_{01}),
+    \label{eq:d2-chiral-jump}
+  \end{equation}
+  whose integral over a closed Riemann surface $\Sigma$ equals $4\pi$ times the Atiyah--Singer index $\mathrm{ind}(D_+) = \frac{i}{2\pi}\int_\Sigma \tr_V(F)$ (with $F = F_{01}\,\mathrm{d}x^0\wedge\mathrm{d}x^1$, matching $\frac{1}{4\pi}\int_\Sigma (a_1(P_+)-a_1(P_-))\,\mathrm{d}\mu_g$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\Pi_\pm = \tfrac{1}{2}(\Id \pm \gamma_*)$, we have $a_1(P_\pm) = \tfrac{1}{2}\tr_{S\otimes V}((\Id\pm\gamma_*)(\tfrac{1}{6}R - \tfrac{1}{4}R + \tfrac{1}{2}F_{\mu\nu}\gamma^{\mu\nu}))$.
+For every even $d = 2m \ge 2$, $\gamma_*$ anticommutes with $\gamma^1$, so $\tr_S(\gamma_*) = \tr_S(\gamma^1\gamma_*\gamma^1) = -\tr_S(\gamma_*)$, hence $\tr_S(\gamma_*)=0$.
+Similarly, for any $\mu < \nu$ in even $d = 2m \ge 4$, pick an index $\lambda \notin \{\mu,\nu\}$ (possible precisely because $d \ge 4$).
+Then $\gamma^\lambda$ commutes with $\gamma^{\mu\nu} = \gamma^\mu\gamma^\nu$ and anticommutes with $\gamma_*$, so
+$\tr_S(\gamma_*\gamma^{\mu\nu}) = \tr_S(\gamma^\lambda\gamma_*\gamma^{\mu\nu}\gamma^\lambda) = -\tr_S(\gamma_*\gamma^{\mu\nu}) = 0$, proving~\eqref{eq:chiral-equal-d4}.
+At $d = 2$ ($m=1$), no third index $\lambda$ exists: with $\gamma^0 = \sigma_1$, $\gamma^1 = \sigma_2$, $\gamma_* = -i\sigma_1\sigma_2 = \sigma_3$, and $\gamma^{01} = \sigma_1\sigma_2 = i\sigma_3$, we obtain $\tr_S(\gamma_*\gamma^{01}) = \tr_S(i\Id_2) = 2i$.
+Summing over $(\mu,\nu) \in \{(0,1),(1,0)\}$ gives $\tr_{S\otimes V}(\gamma_*\cdot\tfrac{1}{2}F_{\mu\nu}\gamma^{\mu\nu}) = \tfrac{1}{2}\cdot 2 \cdot (2i)\tr_V(F_{01}) = 2i\,\tr_V(F_{01})$, and the McKean--Singer supertrace $\mathrm{ind}(D_+) = \Tr(e^{-s P_+}) - \Tr(e^{-s P_-}) = \frac{1}{4\pi}\int_\Sigma (a_1(P_+)-a_1(P_-))\,\mathrm{d}\mu_g$ reproduces $\frac{i}{2\pi}\int_\Sigma \tr_V(F)$ identically.
+Both the $d=4$ vanishing for all $16$ pairs $(\mu,\nu)$ and the $d=2$ nonzero jump are machine-checked on explicit Gaussian-integer Clifford matrices in Lean~4 (\texttt{clifford\_d4\_anticommutator}, \texttt{chiral\_trace\_vanishing\_d4\_vs\_d2\_jump}) and verified for $d=2,4,6$ in Suite~1.
+\end{proof}
+
+\subsection{Mod-8 Bott Periodicity of Euclidean Spinor Reality and the $d=4$ Majorana Pfaffian}
+
+Version~1 likewise assigned $\Aeff(\mathrm{Majorana}) = +\tfrac{1}{6}$ in $D=4$ without addressing the well-known obstruction that $\Spin(4) \cong SU(2)_+ \times SU(2)_-$ admits \emph{no} real Majorana spinor in Euclidean signature $(+,+,+,+)$.
+
+\begin{theorem}[Mod-8 Euclidean $\Spin(d)$ Reality Classification and the $d=4$ Pfaffian Prescription]
+\label{thm:majorana-bott}
+In Euclidean signature $(+,\dots,+)$, the irreducible complex spin representation(s) of $\Spin(d)$ classify with Bott period~$8$ as follows~\cite{LawsonMichelsohn1989}:
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$d \bmod 8$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ \\
+\midrule
+$\Spin(d)$ representation type & $\R\oplus\R$ & $\R$ & $\C$ ($S_+^*\!\cong\!S_-$) & $\HH$ & $\HH\oplus\HH$ & $\HH$ & $\C$ ($S_+^*\!\cong\!S_-$) & $\R$ \\
+Strict Euclidean Majorana & Yes (MW) & Yes & No & Sympl.-Maj. & No (OS Pfaffian) & Sympl.-Maj. & No & Yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item For $d \equiv 0,1,7 \pmod 8$, a real structure $J: S \to S$ ($J^2 = +\Id$) defines a genuine real Euclidean Majorana spinor bundle $S_\R$ of real rank $\rk_\R(S_\R) = 2^{\lfloor d/2\rfloor}$, halving the complex Grassmann degrees of freedom.
+  \item For $d = 4$ ($d \equiv 4 \pmod 8$), both $S_+$ and $S_-$ are quaternionic ($\HH$), so no real $4$-component spinor exists in Euclidean signature. Instead, by the Osterwalder--Schrader / Nicolai holomorphic Grassmann construction~\cite{OsterwalderSchrader1973,Nicolai1978}, a $4$D Majorana fermion is defined via a single independent Grassmann spinor $\psi$ (without independent $\bar\psi$) with Euclidean action $S_M = \tfrac{1}{2}\int_M \sqrt{g}\,\psi^T \mathcal{C}(D_E + m)\psi$, where the charge-conjugation matrix $\mathcal{C}$ satisfies $\mathcal{C}^T = -\mathcal{C}$ and $\mathcal{C}\gamma^\mu\mathcal{C}^{-1} = -(\gamma^\mu)^T$, making $\mathcal{C}(D_E + m)$ skew-symmetric as a bilinear form on $L^2(M,S)$. Its path integral evaluates to the Pfaffian
+  \begin{equation}
+    Z_M = \Pf\!\big(\mathcal{C}(D_E + m)\big), \qquad |Z_M|^2 = |\det(D_E + m)| = \det^{1/2}(P_D),
+    \label{eq:majorana-pfaffian}
+  \end{equation}
+  where $P_D = (D_E+m)^\dagger(D_E+m) = -D_E^2 + m^2$. Thus $W_{\mathrm{Maj}}^{\mathrm{mod}} = -\ln|Z_M| = -\tfrac{1}{4}\ln\det P_D = \tfrac{1}{2} W_{\mathrm{Dirac}}^{\mathrm{mod}}$, proving that every parity-even local heat-kernel coefficient of a $4$D Majorana fermion is strictly $\tfrac{1}{2}$ of the Dirac value---in particular, $\Aeff(\mathrm{Majorana}, d=4) = +\tfrac{1}{6}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The mod-8 classification follows directly from the Clifford algebra periodicity $\Cl^0_{d,0} \cong \Cl_{0,d-1}$~\cite{LawsonMichelsohn1989} (encoded in Lean~4 as \texttt{bott\_mod8\_majorana\_classification}).
+For part~(b) in $d=4$, in the Weyl basis $\gamma^0 = \bigl(\begin{smallmatrix}0 & I_2\\ I_2 & 0\end{smallmatrix}\bigr)$, $\gamma^k = \bigl(\begin{smallmatrix}0 & -i\sigma_k\\ i\sigma_k & 0\end{smallmatrix}\bigr)$ ($k=1,2,3$), take $\mathcal{C} = \mathrm{diag}(i\sigma_2, -i\sigma_2)$. One checks directly that $\mathcal{C}^T = -\mathcal{C}$, $\mathcal{C}^\dagger \mathcal{C} = \Id_4$, and $\mathcal{C}\gamma^\mu \mathcal{C}^{-1} = -(\gamma^\mu)^T$ for $\mu=0,1,2,3$.
+Integration by parts on closed $(M,g)$ gives $\int \psi_1^T \mathcal{C} D_E \psi_2 = -\int (D_E \psi_1)^T \mathcal{C} \psi_2 = -\int \psi_2^T \mathcal{C} D_E \psi_1$ (the minus sign from $\partial_\mu \to -\partial_\mu$ combines with $\mathcal{C}\gamma^\mu = -(\mathcal{C}\gamma^\mu)^T$, while $\mathcal{C} m$ is already antisymmetric because $\mathcal{C}^T = -\mathcal{C}$).
+Hence $\mathcal{C}(D_E + m)$ is skew-symmetric, its formal Grassmann integral is $\Pf(\mathcal{C}(D_E+m))$ obeying $\Pf^2 = \det(\mathcal{C}(D_E+m)) = \det(D_E+m)$ (since $\det\mathcal{C} = 1$), and taking the modulus yields $|Z_M| = \det^{1/4}(P_D)$ and $W_{\mathrm{Maj}}^{\mathrm{mod}} = -\tfrac{1}{4}\ln\det P_D = \tfrac{1}{2} W_{\mathrm{Dirac}}^{\mathrm{mod}}$.
+\end{proof}
+
+\section{Arbitrary-Dimension $S^d$ Dirac Spectral Tower: Odd-Sphere Termination vs.\ Even-Sphere Bernoulli Growth}
+\label{sec:sphere}
+
+Companion record~\cite{Eriksson2026HeatKernelGauge} verified Seeley--DeWitt coefficients spectrally on the fixed $4$-sphere $S^4$.
+Here we establish a completely general \emph{arbitrary-dimension} ($d \ge 2$) spectral theorem for the Dirac Laplacian $-D_E^2$ on the unit round sphere $S^d$, revealing a striking parity dichotomy between odd and even dimensions.
+
+By Camporesi--Higuchi~\cite{CamporesiHiguchi1996} and B\"ar~\cite{Bar1996}, on the unit round sphere $S^d$ ($d \ge 2$, radius $1$, $R(S^d) = d(d-1)$, volume $\Vol(S^d) = 2\pi^{(d+1)/2}/\Gamma(\tfrac{d+1}{2})$), the eigenvalues of the positive Dirac Laplacian $-D_E^2$ are
+\begin{equation}
+  \lambda_k = \left(k + \frac{d}{2}\right)^2, \qquad k = 0, 1, 2, \dots,
+\end{equation}
+with combined multiplicity (summing the $+\sqrt{\lambda_k}$ and $-\sqrt{\lambda_k}$ eigenspaces of $i D_E$)
+\begin{equation}
+  m_d(k) = 2\,\rk(S)\,\binom{k + d - 1}{d - 1}, \qquad \rk(S) = 2^{\lfloor d/2\rfloor}.
+  \label{eq:ch-mult}
+\end{equation}
+
+\begin{theorem}[Universal $S^d$ Elementary-Symmetric Factorization and Exact $(d-2)$ Cancellation for $a_1$]
+\label{thm:sd-a1}
+Set $u = k + d/2$ and define the monic degree-$(d-1)$ multiplicity polynomial $P_d(u) \equiv \prod_{j=1}^{d-1}(u + j - d/2)$. Then for every dimension $d \ge 2$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item $P_d(u)$ factors symmetrically as
+  \begin{equation}
+    P_{2m}(u) = u \prod_{r=1}^{m-1}(u^2 - r^2) = \sum_{p=0}^{m-1} (-1)^p e_p^{(2m)}\, u^{2m-1-2p}, \qquad
+    P_{2m+1}(u) = \prod_{r=1}^{m}\!\left(u^2 - \left(r - \tfrac{1}{2}\right)^2\right) = \sum_{p=0}^{m} (-1)^p e_p^{(2m+1)}\, u^{2m-2p},
+    \label{eq:pd-factor}
+  \end{equation}
+  where $e_p^{(2m)} = e_p(1^2,2^2,\dots,(m-1)^2)$ and $e_p^{(2m+1)} = e_p(\tfrac{1}{4},\tfrac{9}{4},\dots,(m-\tfrac{1}{2})^2)$ are the $p$-th elementary symmetric polynomials (with $e_0 = 1$).
+  \item Both even and odd spheres share the \emph{exact same} closed-form first and second elementary symmetric polynomials:
+  \begin{align}
+    e_1(S^d) &= \frac{d(d-1)(d-2)}{24} \qquad (\forall d \ge 2), \label{eq:e1-univ} \\
+    e_2(S^d) &= \frac{d(d-1)(d-2)(d-3)(d-4)(5d+2)}{5760} \qquad (\forall d \ge 2). \label{eq:e2-univ}
+  \end{align}
+  \item Dividing the heat trace $\Tr\,e^{-s(-D_E^2)} = \frac{2\,\rk(S)}{(d-1)!}\sum_{k=0}^\infty P_d(k+\tfrac{d}{2}) e^{-s(k+d/2)^2}$ by the universal Legendre-duplication prefactor $\frac{\Vol(S^d)}{(4\pi s)^{d/2}} = \frac{\Gamma(d/2)}{(d-1)!\, s^{d/2}}$ yields $a_0(S^d,-D_E^2)/\rk(S) = 1$, and for all $d \ge 3$ the $(d-2)$ factor cancels identically against the Gamma ratio $\Gamma(\tfrac{d}{2}-1)/\Gamma(\tfrac{d}{2}) = \frac{2}{d-2}$:
+  \begin{equation}
+    \frac{a_1(S^d,-D_E^2)}{\rk(S)} = -e_1(S^d)\cdot\frac{2}{d-2} = -\frac{d(d-1)}{12} = -\frac{1}{12} R(S^d).
+    \label{eq:sd-a1-cancel}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In $P_d(u) = \prod_{j=1}^{d-1}(u + j - d/2)$, as $j$ runs over $1,\dots,d-1$, the shifts $j - d/2$ run symmetrically over $\{-(m-1),\dots,-1,0,1,\dots,m-1\}$ for $d=2m$ and over $\{\pm\tfrac{1}{2},\pm\tfrac{3}{2},\dots,\pm(m-\tfrac{1}{2})\}$ for $d=2m+1$, giving~\eqref{eq:pd-factor}.
+
+(b) For $d=2m$, $e_1^{(2m)} = \sum_{r=1}^{m-1} r^2 = \frac{(m-1)m(2m-1)}{6} = \frac{d(d-1)(d-2)}{24}$, while for $d=2m+1$, $e_1^{(2m+1)} = \frac{1}{4}\sum_{r=1}^m (2r-1)^2 = \frac{m(4m^2-1)}{12} = \frac{d(d-1)(d-2)}{24}$.
+By Newton's identity $2 e_2 = e_1^2 - p_2$ with Faulhaber's fourth-power sums $\sum_{r=1}^{m-1} r^4 = \frac{(m-1)m(2m-1)(3m^2-3m-1)}{30}$ and $\sum_{r=1}^m (2r-1)^4 = \frac{m(4m^2-1)(12m^2-7)}{15}$, direct polynomial simplification yields~\eqref{eq:e2-univ} for both parities identically (machine-checked by induction for all $m \in \mathbb{N}$ in Lean~4: \texttt{e1\_even\_sphere\_closed\_form}, \texttt{e1\_odd\_sphere\_closed\_form}, \texttt{e2\_even\_sphere\_closed\_form}, \texttt{e2\_odd\_sphere\_closed\_form}).
+
+(c) By Legendre's duplication formula $\Gamma(\tfrac{d}{2})\Gamma(\tfrac{d+1}{2}) = \sqrt{\pi}\,2^{1-d}(d-1)!$,
+\begin{equation}
+  \frac{\Vol(S^d)}{(4\pi)^{d/2}} = \frac{2\pi^{(d+1)/2}}{\Gamma(\tfrac{d+1}{2})\,2^d \pi^{d/2}}
+  = \frac{\sqrt{\pi}\,2^{1-d}}{\Gamma(\tfrac{d+1}{2})} = \frac{\Gamma(d/2)}{(d-1)!}.
+\end{equation}
+Since $P_{2m}(n)$ vanishes at $n=0,1,\dots,m-1$ and $P_{2m+1}(n+\tfrac{1}{2})$ vanishes at $n=0,1,\dots,m-1$, the sum over $k \ge 0$ extends cleanly down to $n = 0$.
+The leading continuum integrals $\int_0^\infty u^{d-1-2p} e^{-s u^2}\,\mathrm{d}u = \frac{\Gamma(\frac{d}{2}-p)}{2 s^{d/2 - p}}$ give the normalized coefficient of $s^p$ as $(-1)^p e_p(S^d)\frac{\Gamma(d/2-p)}{\Gamma(d/2)}$ whenever $2p < d$.
+For $p=0$, this equals $1$; for $p=1$ and $d \ge 3$, $\frac{\Gamma(d/2-1)}{\Gamma(d/2)} = \frac{2}{d-2}$ cancels $(d-2)$ in~\eqref{eq:e1-univ}, yielding~\eqref{eq:sd-a1-cancel} (Lean~4: \texttt{sd\_a1\_universal\_cancellation}).
+\end{proof}
+
+\begin{theorem}[Odd-Sphere Termination vs.\ Even-Sphere Bernoulli Tower and Universal $a_2(S^d)$ Identity]
+\label{thm:sd-duality}
+For the Dirac Laplacian $-D_E^2$ on the unit round sphere $S^d$ ($d \ge 2$):
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{(Exact Odd-Sphere Termination)} On every odd-dimensional sphere $S^{2m+1}$ ($m \ge 1$), the Seeley--DeWitt expansion terminates identically at order $k = m$:
+  \begin{equation}
+    \frac{a_k(S^{2m+1}, -D_E^2)}{\rk(S)} =
+    \begin{cases}
+      \displaystyle (-1)^k\,\frac{e_k^{(2m+1)}}{\prod_{j=1}^k \left(m + \tfrac{1}{2} - j\right)}, & 0 \le k \le m, \\[10pt]
+      0, & \forall\, k \ge m + 1.
+    \end{cases}
+    \label{eq:odd-termination}
+  \end{equation}
+  In particular, $a_k(S^3, -D_E^2) = 0$ for all $k \ge 2$ and $a_k(S^5, -D_E^2) = 0$ for all $k \ge 3$.
+  \item \textbf{(Even-Sphere Bernoulli Tower)} On every even-dimensional sphere $S^{2m}$ ($m \ge 1$), the low orders $0 \le k \le m-1$ are given by the integral formula $\frac{a_k(S^{2m})}{\rk(S)} = (-1)^k e_k^{(2m)} / \prod_{j=1}^k(m-j)$, while every higher order $k = m + r$ ($r \ge 0$) is given by the exact non-terminating Bernoulli--Euler--Maclaurin tower:
+  \begin{equation}
+    \frac{a_{m+r}(S^{2m}, -D_E^2)}{\rk(S)}
+    = \frac{2\,(-1)^{r+1}}{(m-1)!\,r!} \sum_{p=0}^{m-1} (-1)^p\, e_p^{(2m)}\, \frac{B_{2r + 2m - 2p}}{2r + 2m - 2p}
+    \qquad (r \ge 0),
+    \label{eq:even-bernoulli}
+  \end{equation}
+  where $B_{2n}$ are the even Bernoulli numbers ($B_2=\tfrac{1}{6}$, $B_4=-\tfrac{1}{30}$, $B_6=\tfrac{1}{42}$, \dots).
+  \item \textbf{(Universal Geometric--Spectral $a_2$ Identity)} Across \emph{all} dimensions $d \ge 2$ (combining $d \ge 5$ integral terms, $d=3$ termination, and $d=2,4$ Bernoulli terms), the spectral coefficient matches the local Gilkey--Vassilevich geometric invariant~\eqref{eq:a2-def} identically:
+  \begin{equation}
+    \frac{a_2(S^d, -D_E^2)}{\rk(S)} = \frac{d(d-1)(d-3)(5d+2)}{1440} \qquad (\forall\, d \ge 2).
+    \label{eq:a2-universal}
+  \end{equation}
+  At $d=4$, $\frac{a_2(S^4)}{\rk(S)} = \tfrac{11}{60}$, yielding the exact integrated Christensen--Duff $4$D Dirac trace anomaly $\frac{\Vol(S^4)}{(4\pi)^2}\,\rk(S)\,\frac{11}{60} = \frac{1}{6}\cdot 4\cdot\frac{11}{60} = \frac{11}{90} = \frac{11}{180}\chi(S^4)$~\cite{ChristensenDuff1978}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) On $S^{2m+1}$, $P_{2m+1}(u)$ is an \emph{even} polynomial of degree $2m$ vanishing at $u = \pm\tfrac{1}{2}, \dots, \pm(m-\tfrac{1}{2})$.
+Hence $\sum_{k=0}^\infty P_{2m+1}(k+m+\tfrac{1}{2}) e^{-s(k+m+1/2)^2} = \frac{1}{2}\sum_{n\in\Z} P_{2m+1}(n+\tfrac{1}{2}) e^{-s(n+1/2)^2}$.
+Applying Poisson summation to $f(x) = P_{2m+1}(x) e^{-s x^2}$ gives
+\begin{equation}
+  \sum_{n\in\Z} f\!\left(n + \tfrac{1}{2}\right) = \sum_{\ell \in \Z} (-1)^\ell \widehat{f}(2\pi \ell),
+  \qquad \widehat{f}(\omega) = \int_{-\infty}^\infty P_{2m+1}(x) e^{-s x^2 - i\omega x}\,\mathrm{d}x.
+\end{equation}
+For every $\ell \neq 0$, completing the square yields $|\widehat{f}(2\pi \ell)| = O(s^{-m-1/2} e^{-\pi^2\ell^2/s})$, which vanishes faster than every power of $s$ as $s \to 0^+$.
+Thus the \emph{entire} power-law asymptotic expansion comes solely from the $\ell = 0$ mode $\tfrac{1}{2}\int_{-\infty}^\infty P_{2m+1}(x) e^{-sx^2}\,\mathrm{d}x = \sum_{k=0}^m (-1)^k e_k^{(2m+1)} \frac{\Gamma(m+\frac{1}{2}-k)}{2 s^{m+1/2-k}}$, which contains no terms of order $s^k$ for $k \ge m+1$.
+Dividing by $\Gamma(m+\tfrac{1}{2})/(2 s^{m+1/2})$ yields~\eqref{eq:odd-termination} identically.
+
+(b) On $S^{2m}$, $P_{2m}(n)$ is an \emph{odd} polynomial vanishing at $n = 0,1,\dots,m-1$, so the sum equals $\sum_{p=0}^{m-1} (-1)^p e_p^{(2m)} \sum_{n=0}^\infty n^{2q+1} e^{-s n^2}$ with $q = m - 1 - p \ge 0$.
+Applying the Euler--Maclaurin formula to $g_q(x) = x^{2q+1} e^{-s x^2}$ on $[0,\infty)$ (where $g_q(0) = 0$ and all even derivatives vanish at $x=0$, while $g_q^{(2r+2q+1)}(0) = (2r+2q+1)!\,(-s)^r/r!$) produces
+\begin{equation}
+  \sum_{n=0}^\infty n^{2q+1} e^{-s n^2} \sim \frac{q!}{2 s^{q+1}} - \sum_{r=0}^\infty \frac{B_{2r+2q+2}}{2r+2q+2}\,\frac{(-s)^r}{r!}
+\end{equation}
+as $s \to 0^+$. Multiplying by $\frac{2}{\Gamma(m)} s^m = \frac{2}{(m-1)!} s^m$ yields the integral terms for $0 \le k \le m-1$ and the exact Bernoulli tower~\eqref{eq:even-bernoulli} for $k = m + r$ ($r \ge 0$).
+
+(c) Geometrically, on unit $S^d$ all covariant derivatives of curvature vanish, $R = d(d-1)$, $R_{\mu\nu}R^{\mu\nu} = d(d-1)^2$, $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma} = 2d(d-1)$, $E = -\tfrac{1}{4}R\cdot\Id$, and $\Omega_{ab}^S = \tfrac{1}{4}(\delta_{ac}\delta_{bd}-\delta_{ad}\delta_{bc})\gamma^{cd} = \tfrac{1}{2}\gamma_{ab}$, so $\Omega_{ab}^S\Omega^{S\,ab} = \tfrac{1}{4}\sum_{a\neq b}(\gamma_a\gamma_b)^2 = -\tfrac{1}{4}d(d-1)\Id$ (using $(\gamma_a\gamma_b)^2 = -\Id$ for $a \neq b$).
+Substituting into~\eqref{eq:a2-def} gives
+\begin{equation}
+  \frac{a_2(S^d,-D_E^2)}{\rk(S)}
+  = \frac{1}{360}\!\left(-15 R^2 + \frac{45}{4} R^2 - \frac{15}{2} R + 5 R^2 - 2 d(d-1)^2 + 4 d(d-1)\right)
+  = \frac{d(d-1)(d-3)(5d+2)}{1440}.
+\end{equation}
+Spectrally: for $d \ge 5$, $\frac{e_2(S^d)\,\Gamma(d/2-2)}{\Gamma(d/2)} = \frac{4\,e_2(S^d)}{(d-2)(d-4)} = \frac{d(d-1)(d-3)(5d+2)}{1440}$ by~\eqref{eq:e2-univ}; at $d=3$, odd-sphere termination gives $a_2 = 0$, matching the factor $(d-3)$; at $d=2$ ($m=1,r=1$), \eqref{eq:even-bernoulli} gives $2\cdot\frac{B_4}{4} = -\tfrac{1}{60}$; and at $d=4$ ($m=2,r=0$), \eqref{eq:even-bernoulli} gives $-2(\frac{B_4}{4}-\frac{B_2}{2}) = +\tfrac{11}{60}$.
+All four branches are machine-checked in Lean~4 (\texttt{sd\_a2\_geometric\_equals\_spectral}, \texttt{sd\_odd\_a2\_vanishes\_at\_d3}, \texttt{sd\_even\_bernoulli\_d2\_d4\_exact}) and verified through $a_4$ for $d=2,\dots,12$ in Suite~2.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact normalized Seeley--DeWitt tower $a_k(S^d, -D_E^2)/\rk(S)$ on unit round spheres $S^d$ ($d=2,\dots,10$), certified by zero-float SymPy Suite~2 and Theorems~\ref{thm:sd-a1}--\ref{thm:sd-duality}. Exact zeros on odd spheres $S^{2m+1}$ for $k \ge m+1$ are highlighted in bold.}
+\label{tab:sd-tower}
+\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$d$ & Parity & $\rk(S)$ & $a_0/\rk(S)$ & $a_1/\rk(S)$ & $a_2/\rk(S)$ & $a_3/\rk(S)$ & $a_4/\rk(S)$ \\
+\midrule
+$2$ & even & $2$ & $1$ & $-\frac{1}{6}$ & $-\frac{1}{60}$ & $-\frac{1}{252}$ & $-\frac{1}{720}$ \\
+$3$ & odd  & $2$ & $1$ & $-\frac{1}{2}$ & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ \\
+$4$ & even & $4$ & $1$ & $-1$ & $\frac{11}{60}$ & $\frac{31}{1260}$ & $\frac{41}{5040}$ \\
+$5$ & odd  & $4$ & $1$ & $-\frac{5}{3}$ & $\frac{3}{4}$ & $\mathbf{0}$ & $\mathbf{0}$ \\
+$6$ & even & $8$ & $1$ & $-\frac{5}{2}$ & $2$ & $-\frac{191}{504}$ & $-\frac{47}{1008}$ \\
+$7$ & odd  & $8$ & $1$ & $-\frac{7}{2}$ & $\frac{259}{60}$ & $-\frac{15}{8}$ & $\mathbf{0}$ \\
+$8$ & even & $16$ & $1$ & $-\frac{14}{3}$ & $\frac{49}{6}$ & $-6$ & $\frac{2497}{2160}$ \\
+$9$ & odd  & $16$ & $1$ & $-6$ & $\frac{141}{10}$ & $-\frac{3229}{210}$ & $\frac{105}{16}$ \\
+$10$ & even & $32$ & $1$ & $-\frac{15}{2}$ & $\frac{91}{4}$ & $-\frac{205}{6}$ & $\frac{239}{10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_sd_dirac_tower.pdf}
+\caption{Arbitrary-dimension $S^d$ Dirac Seeley--DeWitt tower ($d=2,\dots,12$). \textbf{(a)}~Universal exact formulas for $a_1/\rk(S) = -d(d-1)/12$ and $a_2/\rk(S) = d(d-1)(d-3)(5d+2)/1440$, showing the exact root $a_2(S^3)=0$. \textbf{(b)}~Log-scale contrast between the non-terminating even-sphere Bernoulli tower ($S^{2m}$) and exact odd-sphere termination ($a_3(S^3)=a_3(S^5)=0$).}
+\label{fig:sd-tower}
+\end{figure}
+
+\begin{proposition}[General-Dimension Dirac-to-Scalar Ratio and Uniqueness of $d=4$ Conformal Decoupling]
+\label{prop:dim-ratios}
+In arbitrary dimension $d \ge 2$, the per-species induced-gravity curvature coefficients satisfy
+\begin{equation}
+  \Aeff(\text{Dirac}, d) = \frac{2^{\lfloor d/2\rfloor}}{12}, \qquad
+  \frac{\Aeff(\text{Dirac}, d)}{\Aeff(\text{min.\ real scalar}, d)} = 2^{\lfloor d/2\rfloor - 1},
+  \label{eq:dirac-scalar-ratio}
+\end{equation}
+and for a $d$-dimensional conformally coupled real scalar ($\xi_{\mathrm{conf}}(d) = \frac{d-2}{4(d-1)}$),
+\begin{equation}
+  \Aeff(\text{conf.\ scalar}, d) = \frac{1}{6} - \frac{d-2}{4(d-1)} = \frac{4 - d}{12(d-1)},
+  \label{eq:conf-scalar-d}
+\end{equation}
+which vanishes if and only if $d = 4$ (being strictly positive for $d=2,3$ and strictly negative for all $d \ge 5$).
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:dirac-scalar-ratio} follows immediately from Theorem~\ref{thm:lichnerowicz-twisted}(c) and $\Aeff(\text{min.\ scalar}) = \tfrac{1}{6}$ (Lean~4: \texttt{dirac\_a1\_general\_dim}). Direct subtraction gives $\frac{1}{6} - \frac{d-2}{4(d-1)} = \frac{2(d-1)-3(d-2)}{12(d-1)} = \frac{4-d}{12(d-1)}$ (verified for $d=2,\dots,12$ in Suite~6).
+\end{proof}
+
+\section{IR-Regularized Massive Induced Gravity, Ghost Disambiguation, and Feynman--Stueckelberg Proca Spin-1}
+\label{sec:massive}
+
+\subsection{IR-Regularized Proper-Time Integral and Unified $\Aeff$ Convention}
+
+Version~1 applied the small-$s$ heat-kernel expansion directly inside $\int_\varepsilon^\infty \frac{\mathrm{d}s}{s}\Tr\,e^{-sP}$ without addressing infrared ($s \to \infty$) divergences from zero modes (e.g.\ constant modes of $-\nabla^2$ on a closed manifold) or negative eigenvalues of $P_1 = -\delta_\mu^\nu \nabla^2 + R_\mu^\nu$ on regions with negative Ricci curvature.
+To make the UV extraction mathematically well-defined, we work throughout with massive fields ($m^2 > 0$, or an explicit IR regulator mass $\mu_{\mathrm{IR}}^2 > \max(0, -\lambda_{\min}(P_0))$ for massless fields, where $P = P_0 + m^2$ is strictly positive; see~\cite{Eriksson2026HeatKernelGauge} for the complete IR zero-mode decoupling proof showing that subtracting any finite number of zero modes alters the heat trace by $O(1)$ and leaves all power-law UV coefficients $a_k$ for $2k < d$ strictly unchanged).
+
+In $D=4$, for a bosonic minimal Laplace-type operator $P_B = P_{B,0} + m^2$ and a Dirac operator $P_D = -D_E^2 + m^2$, the Euclidean one-loop effective actions are
+\begin{equation}
+  W_B = +\frac{1}{2}\ln\det P_B = -\frac{1}{2}\int_\varepsilon^\infty \frac{\mathrm{d}s}{s}\,\Tr\,e^{-s P_B}, \qquad
+  W_F = -\frac{1}{2}\ln\det P_D = +\frac{1}{2}\int_\varepsilon^\infty \frac{\mathrm{d}s}{s}\,\Tr\,e^{-s P_D},
+  \label{eq:W-bf}
+\end{equation}
+with UV Schwinger proper-time cutoff $\varepsilon = \Lambda^{-2}$.
+Writing $a_1(x, P_0) = a_{1,R}(P_0)\, R$ for the scalar-curvature part of the massless operator $P_0$, we define the unified per-species bookkeeping coefficient $\Aeff$ so that the quadratically divergent curvature term in the total one-loop effective action takes the form
+\begin{equation}
+  W_R^{\mathrm{quad}} = -\frac{A_{1,\mathrm{total}}^{(\mathrm{eff})}}{32\pi^2}\,\Lambda^2 \int_M d^4 x\sqrt{g}\, R.
+  \label{eq:WR-unified}
+\end{equation}
+Comparing~\eqref{eq:WR-unified} with the Euclidean Einstein--Hilbert action~\eqref{eq:SE-EH} yields the induced Newton constant
+\begin{equation}
+  \frac{1}{16\pi\Gind} = \frac{A_{1,\mathrm{total}}^{(\mathrm{eff})}}{32\pi^2}\,\Lambda^2
+  \quad\Longleftrightarrow\quad
+  \Gind = \frac{2\pi}{A_{1,\mathrm{total}}^{(\mathrm{eff})}\,\Lambda^2},
+  \qquad \Gind > 0 \iff A_{1,\mathrm{total}}^{(\mathrm{eff})} > 0.
+  \label{eq:Gind-def}
+\end{equation}
+Explicitly, a real bosonic operator contributes $\Aeff = +a_{1,R}(P_0)$ (one-half of a complex bosonic operator), while a fermionic/Grassmann operator entering with opposite sign in~\eqref{eq:W-bf} contributes $\Aeff = -a_{1,R}(P_0)$ for a Dirac spinor ($-\frac{1}{2}a_{1,R}(P_0)$ for Weyl/Majorana).
+
+\subsection{Ghost Sign Disambiguation and Exact Off-Einstein Proca--Stueckelberg Spin-1}
+
+Version~1 Section~5 wrote $\tr\,a_{1,R}^{(\mathrm{gh})} = -\tfrac{1}{3}R$ for the complex Faddeev--Popov ghost, conflating the positive heat-kernel trace of $P_{\mathrm{gh}} = -\nabla^2$ with the minus sign in $W_{\mathrm{gh}} = -\ln\det P_{\mathrm{gh}}$.
+We now resolve this notation cleanly and extend the spin-$1$ ledger to massive Proca/Higgsed vector bosons on \emph{arbitrary} closed $4$-manifolds.
+
+\begin{proposition}[Ghost Trace Disambiguation and Off-Einstein Proca--Stueckelberg Coefficient]
+\label{prop:ghost-proca}
+On any smooth closed Riemannian $4$-manifold $(M,g)$ (with no Einstein restriction):
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{(Massless spin-1 in Feynman gauge $\alpha = 1$)} Per Lie-algebra generator, the $1$-form Hodge--de~Rham operator $(P_1)_\mu{}^\nu = -\delta_\mu^\nu\nabla^2 + R_\mu{}^\nu$ has $a_{1,R}(P_1) = (\tfrac{4}{6} - 1) = -\tfrac{1}{3}$, while the complex Faddeev--Popov ghost $P_{\mathrm{gh}} = -\nabla^2$ has \emph{strictly positive} heat-kernel trace $a_{1,R}(P_{\mathrm{gh}}^{\mathrm{complex}}) = 2\cdot\tfrac{1}{6} = +\tfrac{1}{3}$. Because $W_{\mathrm{gauge}} = \tfrac{1}{2}\ln\det P_1 - \ln\det P_{\mathrm{gh}}$ enters with a minus sign for the ghost,
+  \begin{equation}
+    \Aeff(\text{massless gauge+ghost},\,\alpha=1) = a_{1,R}(P_1) - a_{1,R}(P_{\mathrm{gh}}^{\mathrm{complex}}) = -\frac{1}{3} - \frac{1}{3} = -\frac{2}{3}.
+    \label{eq:gauge-feynman-fix}
+  \end{equation}
+  (For the gauge-parameter artifact $\Aeff(D,\alpha) = (D-9+\alpha^{D/2-1})/6$ outside $\alpha=1$, see~\cite{Eriksson2026HeatKernelGauge}.)
+  \item \textbf{(Massive spin-1 Proca field in Feynman--Stueckelberg gauge)} Introducing a Stueckelberg scalar $\phi$ of mass $m_V > 0$ with gauge-fixing term $\mathcal{L}_{\mathrm{gf}} = \tfrac{1}{2}(\nabla^\mu A_\mu + m_V \phi)^2$ diagonalizes the quadratic Proca action into three strictly minimal Laplace-type operators on \emph{any} closed Riemannian $4$-manifold:
+  \begin{equation}
+    P_1^{(m_V)} = -\delta_\mu^\nu \nabla^2 + R_\mu{}^\nu + m_V^2\delta_\mu^\nu, \quad
+    P_\phi^{(m_V)} = -\nabla^2 + m_V^2, \quad
+    P_{\mathrm{gh}}^{(m_V)} = -\nabla^2 + m_V^2.
+    \label{eq:proca-ops}
+  \end{equation}
+  The physical bosonic degree-of-freedom count is $n_{\mathrm{Proca}} = 4 + 1 - 2 = 3$, and the induced-gravity coefficient is exactly
+  \begin{equation}
+    \Aeff(\mathrm{Proca}) = a_{1,R}(P_1) + a_{1,R}(P_\phi) - a_{1,R}(P_{\mathrm{gh}}^{\mathrm{complex}})
+    = -\frac{1}{3} + \frac{1}{6} - \frac{1}{3} = -\frac{1}{2}
+    = \Aeff(\text{massless gauge}) + \Aeff(\text{min.\ Goldstone}).
+    \label{eq:proca-a1}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) evaluates~\eqref{eq:a1-def} directly for $X_1 = R_\mu{}^\nu$ ($\tr X_1 = R$) and $X_{\mathrm{gh}} = 0$ ($\tr \Id_{\mathrm{gh}} = 2$ for a complex scalar) and combines them with the relative sign in $W_{\mathrm{gauge}} = \tfrac{1}{2}\ln\det P_1 - \ln\det P_{\mathrm{gh}}$.
+For part~(b), the Stueckelberg action $S_{\mathrm{St}} = \int \sqrt{g}\big[\tfrac{1}{4}F_{\mu\nu}F^{\mu\nu} + \tfrac{1}{2}(m_V A_\mu - \partial_\mu\phi)^2 + \tfrac{1}{2}(\nabla^\mu A_\mu + m_V\phi)^2\big]$ integrates by parts on $\partial M = \emptyset$: the cross-term $-m_V A_\mu\nabla^\mu\phi + m_V\phi\nabla^\mu A_\mu = m_V\nabla^\mu(\phi A_\mu)$ is a total divergence and vanishes identically on \emph{any} closed manifold, while $\tfrac{1}{4}F_{\mu\nu}F^{\mu\nu} + \tfrac{1}{2}(\nabla^\mu A_\mu)^2 = \tfrac{1}{2}A^\mu(-\delta_\mu^\nu\nabla^2 + R_\mu{}^\nu)A_\nu$ via $[\nabla_\mu,\nabla_\nu]A^\nu = -R_{\mu\nu}A^\nu$.
+Under $\delta A_\mu = \partial_\mu \omega$, $\delta\phi = m_V\omega$, the gauge-fixing variation $\delta(\nabla^\mu A_\mu + m_V\phi) = (\nabla^2 + m_V^2)\omega = -(-\nabla^2 + m_V^2)\omega$ produces the complex Faddeev--Popov ghost $P_{\mathrm{gh}}^{(m_V)} = -\nabla^2 + m_V^2$.
+All three operators in~\eqref{eq:proca-ops} are strictly minimal Laplace-type with identical mass $m_V^2$; summing their $a_0$ and $a_1$ traces yields $4+1-2=3$ and~\eqref{eq:proca-a1} (Lean~4: \texttt{ghost\_sign\_disambiguation}, \texttt{proca\_stueckelberg\_a1\_exact}).
+\end{proof}
+
+\subsection{Massive Expansion and Exact Quadratic-vs.-Logarithmic Sign Inversion}
+
+Version~1 Section~2 remarked that the $-m^2$ term in $a_1(P_0 + m^2)$ renormalizes only the cosmological constant; as Version~1's audit correctly noted, expanding $e^{-s m^2}$ also mixes $-m^2$ with $a_1(P_0)$ inside $a_2(P_0 + m^2)$, generating a logarithmic $O(m^2\ln\Lambda^2)$ renormalization of $1/\Gind$.
+
+\begin{theorem}[Massive Induced-Gravity Expansion and Exact Quadratic-vs.-Logarithmic Sign Inversion]
+\label{thm:massive-inversion}
+Consider a species $i$ of mass $m_i > 0$ governed by minimal Laplace-type operator(s) $P_{i,0} + m_i^2$ on a closed Riemannian $4$-manifold $(M,g)$, with net signed degree-of-freedom count $n_i \equiv (-1)^{F_i} d_i$ and curvature coefficient $A_{1,i}^{(\mathrm{eff})}$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item With proper-time cutoff $\varepsilon = \Lambda^{-2}$ ($x_i = m_i^2/\Lambda^2 \ll 1$), the exact proper-time integrals evaluate to
+  \begin{align}
+    I_2(m_i^2; \Lambda) &\equiv \int_{\Lambda^{-2}}^\infty \frac{\mathrm{d}s}{s^2}\, e^{-s m_i^2}
+      = \Lambda^2 e^{-x_i} - m_i^2 E_1(x_i)
+      = \Lambda^2 - m_i^2 \ln\!\left(\frac{\Lambda^2}{m_i^2}\right) + (\gamma_E - 1) m_i^2 + O\!\left(\frac{m_i^4}{\Lambda^2}\right), \label{eq:I2-exp} \\
+    I_3(m_i^2; \Lambda) &\equiv \int_{\Lambda^{-2}}^\infty \frac{\mathrm{d}s}{s^3}\, e^{-s m_i^2}
+      = \frac{1}{2}\Lambda^4 - m_i^2\Lambda^2 + \frac{1}{2}m_i^4 \ln\!\left(\frac{\Lambda^2}{m_i^2}\right) + \left(\frac{3}{4} - \frac{\gamma_E}{2}\right) m_i^4 + O\!\left(\frac{m_i^6}{\Lambda^2}\right), \label{eq:I3-exp}
+  \end{align}
+  where $E_1(x) = \int_x^\infty t^{-1} e^{-t}\,\mathrm{d}t = -\gamma_E - \ln x + O(x)$ is the exponential integral.
+  \item Consequently, the total induced inverse Newton constant expands as
+  \begin{equation}
+    \frac{1}{16\pi \Gind(\Lambda)} = \frac{1}{32\pi^2} \sum_i A_{1,i}^{(\mathrm{eff})}
+      \left[\Lambda^2 - m_i^2 \ln\!\left(\frac{\Lambda^2}{m_i^2}\right) + (\gamma_E - 1) m_i^2 + O\!\left(\frac{m_i^4}{\Lambda^2}\right)\right].
+    \label{eq:Gind-massive}
+  \end{equation}
+  For every massive species with $A_{1,i}^{(\mathrm{eff})} \neq 0$, the logarithmic $O(m_i^2\ln(\Lambda^2/m_i^2))$ contribution to $1/(16\pi\Gind)$ carries the \textbf{strictly opposite sign} to the quadratic $O(\Lambda^2)$ contribution (arising from the exact cross-term $-m_i^2 a_{1,R}$ in $a_2(P_{i,0}+m_i^2)$).
+  \item In dimensional regularization ($d = 4 - 2\epsilon$, renormalization scale $\mu$), all $\Lambda^2$ power divergences vanish identically, and the exact $\Gamma(\epsilon)$ pole produces
+  \begin{equation}
+    \left.\frac{1}{16\pi \Gind}\right|_{\mathrm{dim.\,reg.}}
+    = -\frac{1}{32\pi^2}\sum_i A_{1,i}^{(\mathrm{eff})}\, m_i^2 \left[\frac{1}{\epsilon} + \ln\!\left(\frac{4\pi\mu^2}{m_i^2}\right) - \gamma_E + 1\right],
+    \label{eq:Gind-dimreg}
+  \end{equation}
+  confirming both that bare $\Lambda^2$ coefficients are scheme-dependent and that the universal logarithmic running $\mu\frac{\mathrm{d}}{\mathrm{d}\mu}\big(\frac{1}{16\pi\Gind}\big) = -\frac{1}{16\pi^2}\sum_i A_{1,i}^{(\mathrm{eff})} m_i^2$ has the inverted sign relative to proper-time $\Lambda^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Integrating $I_2(m^2;\Lambda)$ by parts using $\mathrm{d}(-s^{-1}) = s^{-2}\mathrm{d}s$ gives $[-s^{-1} e^{-sm^2}]_\varepsilon^\infty - m^2 \int_\varepsilon^\infty s^{-1} e^{-sm^2}\,\mathrm{d}s = \Lambda^2 e^{-x} - m^2 E_1(x)$; substituting $e^{-x} = 1 - x + O(x^2)$ and $E_1(x) = -\gamma_E - \ln x + O(x)$ yields~\eqref{eq:I2-exp}.
+Integrating $I_3$ by parts twice gives~\eqref{eq:I3-exp}.
+Multiplying by $-(32\pi^2)^{-1} A_{1,i}^{(\mathrm{eff})}$ in $W_R$ and comparing with $S_E^{\mathrm{EH}} = -(16\pi\Gind)^{-1}\int\sqrt{g}\,R$ produces~\eqref{eq:Gind-massive}.
+For part~(c), in $d = 4 - 2\epsilon$ the proper-time integral for the $a_1$ term is $\mu^{2\epsilon}\int_0^\infty \frac{\mathrm{d}s}{s} (4\pi s)^{-(2-\epsilon)} s\, e^{-sm^2} = (4\pi)^{-2} (4\pi\mu^2)^\epsilon (m^2)^{1-\epsilon} \Gamma(\epsilon - 1)$; using $\Gamma(\epsilon - 1) = -\Gamma(\epsilon)/(1-\epsilon) = -(\tfrac{1}{\epsilon} - \gamma_E + 1 + O(\epsilon))$ yields~\eqref{eq:Gind-dimreg} (Lean~4: \texttt{massive\_a2\_cross\_term\_sign\_inversion}; SymPy Suite~3).
+\end{proof}
+
+Table~\ref{tab:species-d4} presents the complete repaired $D=4$ species ledger incorporating both the $O(\Lambda^2)$ and $O(m^2\ln\Lambda^2)$ signs as well as massive Proca fields.
+
+\begin{table}[t]
+\centering
+\caption{Complete repaired $D=4$ per-species induced-gravity ledger (Theorems~\ref{thm:lichnerowicz-twisted}--\ref{thm:massive-inversion} and Proposition~\ref{prop:ghost-proca}), verified in Lean~4 and zero-float SymPy Suite~3.}
+\label{tab:species-d4}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Species ($D=4$) & Signed d.o.f.\ $n_i$ & $\Aeff$ & $\Lambda^2$ sign ($G_{\mathrm{ind}}$) & $m^2\ln\Lambda^2$ sign in $1/G_{\mathrm{ind}}$ \\
+\midrule
+Real scalar (general $\xi$) & $+1$ & $\frac{1}{6} - \xi$ & $\mathrm{sgn}(\frac{1}{6}-\xi)$ & $-\mathrm{sgn}(\frac{1}{6}-\xi)$ \\
+Real scalar (minimal $\xi=0$) & $+1$ & $+\frac{1}{6}$ & $+$ & $-$ \\
+Real scalar (conformal $\xi=\frac{1}{6}$) & $+1$ & $0$ & $0$ & $0$ \\
+Real scalar (non-minimal $\xi=\frac{1}{4}$) & $+1$ & $-\frac{1}{12}$ & $-$ & $+$ \\
+Complex scalar (general $\xi$) & $+2$ & $2(\frac{1}{6}-\xi)$ & $\mathrm{sgn}(\frac{1}{6}-\xi)$ & $-\mathrm{sgn}(\frac{1}{6}-\xi)$ \\
+Dirac fermion ($4$-comp.) & $-4$ & $+\frac{1}{3}$ & $+$ & $-$ \\
+Weyl fermion (chiral $S_+$, $m=0$) & $-2$ & $+\frac{1}{6}$ & $+$ & (massless) \\
+Majorana fermion (OS Pfaffian) & $-2$ & $+\frac{1}{6}$ & $+$ & $-$ \\
+Massless gauge + ghosts ($\alpha=1$) & $+2$ & $-\frac{2}{3}$ & $-$ & (massless) \\
+Massive Proca (Feynman--Stueckelberg) & $+3$ & $-\frac{1}{2}$ & $-$ & $+$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Supersymmetric Multiplet Ledger and the $\mathcal{N}=1,2,4$ / MSSM Sign Dichotomy}
+\label{sec:susy}
+
+While supersymmetry guarantees $\Str(1) = \sum_i n_i = 0$ (eliminating the quartic $\Lambda^4$ cosmological divergence), it does \emph{not} generically force $\Aeff = 0$: the sign of induced gravity in supersymmetric gauge theories depends sharply on the multiplet composition and the scalar non-minimal curvature coupling~$\xi$.
+
+\begin{theorem}[Complete $D=4$ Supersymmetric Multiplet Ledger]
+\label{thm:susy-ledger}
+On a closed Riemannian $4$-manifold in Feynman (or Feynman--Stueckelberg) gauge, every canonical $D=4$ supersymmetric multiplet satisfies $\Str(1) = 0$ and has the exact induced-gravity curvature coefficient listed below (with common scalar curvature coupling~$\xi$):
+\begin{align}
+  \Aeff(\mathcal{N}=1\text{ chiral}) &= 2\!\left(\tfrac{1}{6}-\xi\right) + \tfrac{1}{6} = \frac{1}{2} - 2\xi, \label{eq:susy-n1-chiral} \\
+  \Aeff(\mathcal{N}=1\text{ massless vector}) &= -\tfrac{2}{3} + \tfrac{1}{6} = -\frac{1}{2}, \label{eq:susy-n1-vec} \\
+  \Aeff(\mathcal{N}=1\text{ massive vector}) &= -\tfrac{1}{2} + \tfrac{1}{3} + \left(\tfrac{1}{6}-\xi\right) = -\xi, \label{eq:susy-n1-mvec} \\
+  \Aeff(\mathcal{N}=2\text{ hypermultiplet}) &= 2\,\Aeff(\mathcal{N}=1\text{ chiral}) = 1 - 4\xi, \label{eq:susy-n2-hyper} \\
+  \Aeff(\mathcal{N}=2\text{ massless vector}) &= \Aeff(\mathcal{N}=1\text{ vector}) + \Aeff(\mathcal{N}=1\text{ chiral}) = -2\xi, \label{eq:susy-n2-vec} \\
+  \Aeff(\mathcal{N}=4\text{ SYM}) &= \Aeff(\mathcal{N}=1\text{ vector}) + 3\,\Aeff(\mathcal{N}=1\text{ chiral}) = 1 - 6\xi. \label{eq:susy-n4-sym}
+\end{align}
+In particular: (i)~a \textbf{massive $\mathcal{N}=1$ vector multiplet} (1 Proca + 1 Dirac + 1 real scalar) and a massless $\mathcal{N}=2$ vector multiplet both cancel $\Aeff = 0$ uniquely at \textbf{minimal coupling $\xi = 0$}; (ii)~$\mathcal{N}=4$ super-Yang--Mills cancels $\Aeff = 0$ uniquely at \textbf{conformal coupling $\xi = 1/6$}; and (iii)~for minimal scalars ($\xi=0$), a single $\mathcal{N}=1$ chiral multiplet ($+\tfrac{1}{2}$) and a single $\mathcal{N}=1$ massless vector multiplet ($-\tfrac{1}{2}$) carry exact equal and opposite weights.
+\end{theorem}
+
+\begin{proof}
+Each identity is obtained by summing the field content from Table~\ref{tab:species-d4}: an $\mathcal{N}=1$ chiral multiplet contains $1$ complex scalar ($n=+2$) and $1$ Weyl fermion ($n=-2$); an $\mathcal{N}=1$ massless vector multiplet contains $1$ massless gauge boson ($n=+2$) and $1$ Weyl gaugino ($n=-2$); an $\mathcal{N}=1$ massive vector multiplet (from super-Higgs mechanism, combining a massless vector and a chiral multiplet with $1$ Goldstone eaten) contains $1$ massive Proca vector ($n=+3$), $1$ Dirac fermion ($n=-4$), and $1$ real scalar ($n=+1$), giving $\Str(1) = 3-4+1 = 0$ and $\Aeff = -\tfrac{1}{2} + \tfrac{1}{3} + (\tfrac{1}{6}-\xi) = -\xi$.
+The $\mathcal{N}=2$ hypermultiplet consists of $2$ chiral multiplets; the $\mathcal{N}=2$ vector multiplet of $1$ vector + $1$ chiral; and $\mathcal{N}=4$ SYM of $1$ vector + $3$ chiral multiplets.
+All six rational identities are proved for arbitrary $\xi \in \Q$ in Lean~4 (\texttt{n1\_chiral\_multiplet\_a1} through \texttt{n4\_sym\_multiplet\_a1}) and verified in Suite~4.
+\end{proof}
+
+\begin{theorem}[$\mathcal{N}=1$ SUSY Sign Dichotomy, the $\xi = 1/4$ No-Go Wall, and Exact MSSM Thresholds]
+\label{thm:susy-dichotomy}
+For any $D=4$ $\mathcal{N}=1$ supersymmetric gauge theory with $N_V \ge 0$ massless vector multiplets and $N_C \ge 0$ chiral multiplets sharing non-minimal scalar coupling $\xi$:
+\begin{equation}
+  \Aeff(\mathcal{N}=1; N_V, N_C, \xi) = \frac{(1 - 4\xi) N_C - N_V}{2}.
+  \label{eq:n1-general}
+\end{equation}
+Consequently:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{(Unconditional $\xi = 1/4$ No-Go Wall)} If $\xi \ge \tfrac{1}{4}$, then $\Aeff(\mathcal{N}=1) \le 0$ for \emph{all} $N_V, N_C \ge 0$ (strictly negative whenever $N_V > 0$ or $\xi > 1/4$ with $N_C > 0$). No $\mathcal{N}=1$ gauge theory with $\xi \ge 1/4$ can induce $\Gind > 0$.
+  \item \textbf{(Exact Phase Boundary)} For $N_C > 0$, $\Gind > 0 \iff \xi < \xi_{\mathrm{crit}} \equiv \frac{1}{4}\!\left(1 - \frac{N_V}{N_C}\right)$. At minimal coupling ($\xi=0$), $\Gind > 0 \iff N_C > N_V$ with cancellation on the $\mathcal{N}=2$ ray $N_C = N_V$; at conformal coupling ($\xi=1/6$), $\Gind > 0 \iff N_C > 3 N_V$ with cancellation on the $\mathcal{N}=4$ ray $N_C = 3 N_V$.
+  \item \textbf{(Exact MSSM Thresholds)} For the Minimal Supersymmetric Standard Model ($N_V = 12$ for $SU(3)\times SU(2)\times U(1)$, and $N_C = 49 = 3\times 15 + 4$ for three chiral generations plus two Higgs doublets $H_u, H_d$),
+  \begin{equation}
+    \Aeff(\mathrm{MSSM}) = \frac{37}{2} - 98\xi, \qquad \xi_{\mathrm{crit}}^{\mathrm{MSSM}} = \frac{37}{196} \approx 0.18878 > \frac{1}{6}, \qquad
+    \Aeff\!\left(\mathrm{MSSM};\,\xi=\tfrac{1}{6}\right) = +\frac{13}{6} > 0.
+    \label{eq:mssm-49}
+  \end{equation}
+  Including three right-handed neutrino chiral superfields ($N_C = 52$) gives
+  \begin{equation}
+    \Aeff(\mathrm{MSSM}+3\nu_R) = 20 - 104\xi, \qquad \xi_{\mathrm{crit}}^{\mathrm{MSSM}+3\nu_R} = \frac{5}{26} \approx 0.19231 > \frac{1}{6}, \qquad
+    \Aeff\!\left(\mathrm{MSSM}+3\nu_R;\,\xi=\tfrac{1}{6}\right) = +\frac{8}{3} > 0.
+    \label{eq:mssm-52}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Formula~\eqref{eq:n1-general} combines~\eqref{eq:susy-n1-chiral} and~\eqref{eq:susy-n1-vec}.
+When $\xi \ge 1/4$, $1 - 4\xi \le 0$, so $(1-4\xi)N_C - N_V \le 0$ for all $N_V, N_C \ge 0$ (Lean~4: \texttt{n1\_susy\_sign\_dichotomy\_and\_wall}).
+Solving $(1-4\xi)N_C = N_V$ yields $\xi_{\mathrm{crit}} = \tfrac{1}{4}(1 - N_V/N_C)$, and substituting $(N_V, N_C) = (12, 49)$ and $(12, 52)$ yields~\eqref{eq:mssm-49}--\eqref{eq:mssm-52} (Lean~4: \texttt{mssm\_exact\_thresholds}).
+Notice the sharp contrast with the non-SUSY Standard Model (where~\cite{Eriksson2026HeatKernelGauge} finds $\xi_{\mathrm{crit}} = 1/24 < 1/6$ without $\nu_R$ and $\xi_{\mathrm{crit}} = 1/6$ with $3\nu_R$): in the MSSM, the abundance of chiral matter multiplets ($N_C/N_V > 4$) keeps $\Gind > 0$ even at conformal coupling $\xi = 1/6$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Summary of $D=4$ supersymmetric multiplets and MSSM thresholds (Theorems~\ref{thm:susy-ledger}--\ref{thm:susy-dichotomy}), machine-checked in Lean~4 and SymPy Suite~4.}
+\label{tab:susy}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Multiplet / Theory & Field Content ($n_{\mathrm{bos}} = n_{\mathrm{ferm}}$) & $\Aeff(\xi)$ & $\Aeff(0)$ & Zero $\xi_{\mathrm{crit}}$ \\
+\midrule
+$\mathcal{N}=1$ chiral & $1$ complex scalar + $1$ Weyl & $\frac{1}{2} - 2\xi$ & $+\frac{1}{2}$ & $\frac{1}{4}$ \\
+$\mathcal{N}=1$ massless vector & $1$ gauge ($\alpha=1$) + $1$ Weyl & $-\frac{1}{2}$ & $-\frac{1}{2}$ & none \\
+$\mathcal{N}=1$ massive vector & $1$ Proca + $1$ Dirac + $1$ real scalar & $-\xi$ & $0$ & $0$ \\
+$\mathcal{N}=2$ hypermultiplet & $2$ complex scalars + $1$ Dirac & $1 - 4\xi$ & $+1$ & $\frac{1}{4}$ \\
+$\mathcal{N}=2$ massless vector & $1$ gauge + $1$ complex scalar + $1$ Dirac & $-2\xi$ & $0$ & $0$ \\
+$\mathcal{N}=4$ SYM & $1$ gauge + $6$ real scalars + $4$ Weyl & $1 - 6\xi$ & $+1$ & $\frac{1}{6}$ \\
+MSSM ($N_V=12, N_C=49$) & $12$ vector + $49$ chiral & $\frac{37}{2} - 98\xi$ & $+\frac{37}{2}$ & $\frac{37}{196}$ \\
+MSSM $+ 3\nu_R$ ($N_V=12, N_C=52$) & $12$ vector + $52$ chiral & $20 - 104\xi$ & $+20$ & $\frac{5}{26}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{UV-Finite Sakharov--Frolov--Fursaev Induced Gravity: No-Go Theorem, Karamata Convexity Criterion, and Exact All-5-Sum-Rule Witnesses}
+\label{sec:uvfinite}
+
+As Theorem~\ref{thm:massive-inversion} demonstrates, the bare $O(\Lambda^2)$ induced Newton constant is UV-cutoff and scheme dependent.
+A \emph{scheme-independent, UV-finite} induced Newton constant emerges precisely when the particle spectrum cancels both the quadratic and logarithmic divergences of $1/\Gind$~\cite{Adler1982,FrolovFursaev1998,Visser2002}:
+\begin{equation}
+  \sum_i A_{1,i}^{(\mathrm{eff})} = 0, \qquad \sum_i A_{1,i}^{(\mathrm{eff})}\, m_i^2 = 0.
+  \label{eq:newton-uv-finite}
+\end{equation}
+If in addition the cosmological-constant divergences ($\Lambda^4$, $m^2\Lambda^2$, and $m^4\ln\Lambda^2$ in~\eqref{eq:I3-exp}) are cancelled via the three supertrace sum rules
+\begin{equation}
+  \Str(1) = \sum_i n_i = 0, \qquad \Str(m^2) = \sum_i n_i m_i^2 = 0, \qquad \Str(m^4) = \sum_i n_i m_i^4 = 0,
+  \label{eq:cc-uv-finite}
+\end{equation}
+then the entire Einstein--Hilbert plus cosmological sector ($\int\sqrt{g}$ and $\int\sqrt{g}\,R$) is completely UV-finite at one loop.
+Under~\eqref{eq:newton-uv-finite}, all dependence on $\Lambda$, $\gamma_E$, and the dimensional-regularization scale $\mu$ drops out identically from~\eqref{eq:Gind-massive} and~\eqref{eq:Gind-dimreg}, leaving the exact, regulator-independent finite Newton constant
+\begin{equation}
+  \frac{1}{16\pi \Gfin} = \frac{1}{32\pi^2} \sum_i A_{1,i}^{(\mathrm{eff})}\, m_i^2 \ln\!\left(\frac{m_i^2}{\mu_0^2}\right)
+  = \frac{1}{32\pi^2} \sum_i A_{1,i}^{(\mathrm{eff})}\, m_i^2 \ln m_i^2,
+  \label{eq:Gfin-master}
+\end{equation}
+where the arbitrary reference scale $\mu_0 > 0$ cancels identically by $\sum_i A_{1,i}^{(\mathrm{eff})} m_i^2 = 0$.
+
+\subsection{No-Go Theorem and Karamata--Jensen Convexity Sign Criterion}
+
+\begin{theorem}[No-Go Theorem for Minimal-Scalar Unbroken-Gauge UV-Finite Induced Gravity]
+\label{thm:uv-nogo}
+Consider any $D=4$ spectrum of real/complex scalars, Dirac/Weyl/Majorana fermions, and spin-$1$ gauge bosons.
+If every scalar satisfies $\xi_s \le \tfrac{1}{6}$ and every spin-$1$ gauge boson is massless ($m_V = 0$), then the logarithmic UV-finiteness condition $\sum_i A_{1,i}^{(\mathrm{eff})} m_i^2 = 0$ forces $A_{1,i}^{(\mathrm{eff})} m_i^2 = 0$ for every species individually.
+In particular, no non-trivial UV-finite Sakharov induced gravity ($\Gfin$ finite and nonzero) can exist without \textbf{either} non-minimal scalar couplings $\xi_s > \tfrac{1}{6}$ \textbf{or} massive (Proca/Higgsed) spin-$1$ bosons.
+\end{theorem}
+
+\begin{proof}
+By Table~\ref{tab:species-d4}, every fermion has $A_{1,i}^{(\mathrm{eff})} > 0$ ($+1/3$ for Dirac, $+1/6$ for Weyl/Majorana), and every scalar with $\xi_s \le 1/6$ has $A_{1,s}^{(\mathrm{eff})} = \tfrac{1}{6} - \xi_s \ge 0$.
+Since all negative-$A_1$ gauge bosons have $m_V = 0$, every term $A_{1,i}^{(\mathrm{eff})} m_i^2$ in the sum $\sum_i A_{1,i}^{(\mathrm{eff})} m_i^2 = 0$ is non-negative.
+A finite sum of non-negative numbers vanishes if and only if each term vanishes identically (Lean~4: \texttt{uv\_finite\_no\_go\_minimal\_massless\_gauge}).
+Hence every massive species has $A_{1,i}^{(\mathrm{eff})} = 0$, so $\sum_i A_{1,i}^{(\mathrm{eff})} m_i^2 \ln m_i^2 = 0$ identically.
+\end{proof}
+
+When negative-$A_1$ massive species \emph{are} present (either non-minimal scalars $\xi_s > 1/6$ or massive Proca vectors $\Aeff = -1/2$), we partition the massive spectrum into positive-weight species ($w_i = A_{1,i}^{(\mathrm{eff})} > 0$, masses $m_i > 0$) and negative-weight species ($u_j = -A_{1,j}^{(\mathrm{eff})} > 0$, masses $M_j > 0$).
+Under~\eqref{eq:newton-uv-finite}, $W \equiv \sum_i w_i = \sum_j u_j > 0$, defining two normalized discrete probability measures on $(0,\infty)$:
+\begin{equation}
+  \mu_+ \equiv \frac{1}{W}\sum_i w_i\, \delta_{m_i^2}, \qquad
+  \mu_- \equiv \frac{1}{W}\sum_j u_j\, \delta_{M_j^2},
+  \label{eq:measures}
+\end{equation}
+which have the \textbf{exact same mean} $\bar{M}^2 \equiv \int x\,\mathrm{d}\mu_+(x) = \int x\,\mathrm{d}\mu_-(x)$ by $\sum A_{1,i} m_i^2 = 0$.
+
+\begin{theorem}[Karamata--Jensen Convexity Sign Theorem for UV-Finite Induced Gravity]
+\label{thm:karamata}
+Let a spectrum satisfy~\eqref{eq:newton-uv-finite} with $W > 0$ and equal-mean probability measures $\mu_+, \mu_-$ in~\eqref{eq:measures}.
+Define the strictly convex function $\varphi(x) = x \ln x$ on $(0,\infty)$ ($\varphi''(x) = 1/x > 0$). Then:
+\begin{equation}
+  \frac{1}{16\pi \Gfin} = \frac{W}{32\pi^2} \left( \int_0^\infty \varphi(x)\,\mathrm{d}\mu_+(x) - \int_0^\infty \varphi(x)\,\mathrm{d}\mu_-(x) \right).
+  \label{eq:Gfin-convex}
+\end{equation}
+Consequently:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{(Karamata Majorization Criterion)} If $\mu_+$ strictly majorizes $\mu_-$ in the convex order (i.e.\ $\int (x-t)_+\,\mathrm{d}\mu_+ \ge \int (x-t)_+\,\mathrm{d}\mu_-$ for all $t > 0$ with strict inequality for some $t$), then $\Gfin > 0$ strictly; under the reverse majorization $\mu_- \succ \mu_+$, $\Gfin < 0$ strictly.
+  \item \textbf{(Degenerate-Sector Jensen Corollary)} If the negative-$A_1$ sector is mass-degenerate ($M_j \equiv \bar{M}$) while the positive-$A_1$ sector is non-degenerate, then $\Gfin > 0$ strictly; conversely, if the positive-$A_1$ sector is degenerate while the negative-$A_1$ sector is non-degenerate, then $\Gfin < 0$ strictly.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Rewriting~\eqref{eq:Gfin-master} in terms of $\mu_\pm$ gives~\eqref{eq:Gfin-convex} immediately.
+Because $\varphi''(x) = 1/x > 0$ strictly on $(0,\infty)$, part~(a) is Karamata's majorization inequality~\cite{Karamata1932} (integrating by parts twice against $\varphi''(x) > 0$: $\int \varphi\,\mathrm{d}(\mu_+ - \mu_-) = \int_0^\infty \frac{1}{t}\big[\int (x-t)_+\,\mathrm{d}(\mu_+ - \mu_-)\big]\,\mathrm{d}t > 0$).
+Part~(b) is the strict Jensen specialization where a Dirac delta $\delta_{\bar{M}^2}$ is strictly majorized by every non-degenerate measure of the same mean $\bar{M}^2$.
+\end{proof}
+
+\subsection{Softly Broken Massive $\mathcal{N}=1$ Vector Multiplets and All-5-Sum-Rule Exact Integer Witnesses}
+
+Theorem~\ref{thm:uv-nogo} shows that massive Proca vectors allow UV-finite induced gravity even at purely \textbf{minimal scalar coupling $\xi = 0$}.
+Moreover, Theorem~\ref{thm:susy-ledger} identified the massive $\mathcal{N}=1$ vector multiplet ($1$ minimal real scalar + $1$ Dirac fermion + $1$ massive Proca vector) as canceling both $\Str(1)$ and $\sum\Aeff$ at $\xi = 0$.
+In fact, this multiplet is \emph{unique} in the minimal-scalar + Dirac + Proca sector, and its softly broken multi-copy spectra satisfy all five UV-finiteness sum rules~\eqref{eq:newton-uv-finite}--\eqref{eq:cc-uv-finite} with complete algebraic sign control.
+
+\begin{theorem}[Equal-Mean Collapse, Diophantine $\Str(m^4)=0$ Law, and Exact All-5-Sum-Rule Witnesses]
+\label{thm:all5-witnesses}
+Consider $N_S$ minimal real scalars ($\xi=0$), $N_D$ Dirac fermions, and $N_P$ massive Proca vectors in $D=4$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{(Unique Minimal Ray and Equal-Mean Collapse)} The two UV-finiteness conditions $\Str(1) = N_S - 4N_D + 3N_P = 0$ and $6\sum\Aeff = N_S + 2N_D - 3N_P = 0$ hold if and only if $N_S = N_D = N_P = k$ (precisely $k$ massive $\mathcal{N}=1$ vector multiplets).
+  For any mass-squared assignments $\{m_{S,i}^2, m_{D,i}^2, m_{V,i}^2\}_{i=1}^k$, the two mass-squared sum rules $\Str(m^2) = 0$ and $\sum\Aeff m^2 = 0$ hold if and only if all three sectors share the exact same mean mass-squared:
+  \begin{equation}
+    \frac{1}{k}\sum_{i=1}^k m_{S,i}^2 = \frac{1}{k}\sum_{i=1}^k m_{D,i}^2 = \frac{1}{k}\sum_{i=1}^k m_{V,i}^2 = M_0^2.
+    \label{eq:equal-mean}
+  \end{equation}
+  In particular, a single copy ($k=1$) is forced to be mass-degenerate ($m_S = m_D = m_V$), yielding $1/\Gfin = 0$; non-trivial $\Gfin$ requires $k \ge 2$.
+  \item \textbf{($k=2$ All-5-Sum-Rule Diophantine Law)} For symmetric $k=2$ splittings $m_S^2 = (M_0^2 \pm \delta_S)$, $m_D^2 = (M_0^2 \pm \delta_F)$, $m_V^2 = (M_0^2 \pm \delta_V)$ (with $0 \le \delta_S, \delta_F, \delta_V < M_0^2$), the fifth sum rule $\Str(m^4) = 0$ holds if and only if
+  \begin{equation}
+    \delta_S^2 + 3\delta_V^2 = 4\delta_F^2.
+    \label{eq:diophantine-str4}
+  \end{equation}
+  Whenever~\eqref{eq:diophantine-str4} holds, the leading Taylor expansion of~\eqref{eq:Gfin-master} reduces identically to
+  \begin{equation}
+    \sum_i A_{1,i}^{(\mathrm{eff})}\, m_i^2 \ln m_i^2
+    = \frac{1}{6}\frac{\delta_S^2}{M_0^2} + \frac{1}{3}\frac{\delta_F^2}{M_0^2} - \frac{1}{2}\frac{\delta_V^2}{M_0^2} + O\!\left(\frac{\delta^4}{M_0^6}\right)
+    = \frac{\delta_S^2 - \delta_V^2}{4 M_0^2} + O\!\left(\frac{\delta^4}{M_0^6}\right).
+    \label{eq:quad-sign-law}
+  \end{equation}
+  \item \textbf{(Exact Integer-Certified All-5-Sum-Rule Witnesses)} All five sum rules~\eqref{eq:newton-uv-finite}--\eqref{eq:cc-uv-finite} are simultaneously satisfied with strictly nonzero, regulator-independent $\Gfin$ by the following three explicit rational spectra (in units $\mu_0 = 1$):
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{Witness 1 (Minimal $\xi=0$, $\Gfin > 0$):} $k=2$ massive $\mathcal{N}=1$ vector multiplets with $M_0^2=5$, $(\delta_S,\delta_F,\delta_V)=(2,1,0)$, i.e.\ $m_S^2=(3,7)$, $m_D^2=(4,6)$, $m_V^2=(5,5)$. Then
+    \begin{equation}
+      6\sum_i A_{1,i}^{(\mathrm{eff})}\, m_i^2 \ln m_i^2 = \ln\!\left(\frac{2^{28}\cdot 3^{15}\cdot 7^7}{5^{30}}\right)
+      = \ln\!\left(\frac{3172086192149895315456}{931322574615478515625}\right) > 0,
+      \label{eq:witness1}
+    \end{equation}
+    proving $\Gfin > 0$ at purely minimal scalar coupling $\xi = 0$.
+    \item \emph{Witness 2 (Minimal $\xi=0$, $\Gfin < 0$):} $k=2$ massive $\mathcal{N}=1$ vector multiplets with $M_0^2=10$, $(\delta_S,\delta_F,\delta_V)=(2,7,8)$, i.e.\ $m_S^2=(8,12)$, $m_D^2=(3,17)$, $m_V^2=(2,18)$. Then
+    \begin{equation}
+      6\sum_i A_{1,i}^{(\mathrm{eff})}\, m_i^2 \ln m_i^2 = \ln\!\left(\frac{17^{34}}{2^{12}\cdot 3^{90}}\right) < 0,
+      \label{eq:witness2}
+    \end{equation}
+    proving $\Gfin < 0$ at purely minimal scalar coupling $\xi = 0$.
+    \item \emph{Witness 3 (Frolov--Fursaev pure scalar $\xi=1/4$ + Dirac, skewness-driven $\Gfin > 0$):} $2$ Dirac fermions with $m_D^2=(1,11)$ and $8$ real scalars at $\xi=1/4$ ($\Aeff = -1/12$) with $m_S^2=(3,3,3,5,5,5,5,19)$. Here $\mu_+$ and $\mu_-$ have \textbf{equal mean ($6$) AND equal variance ($25$)} (forced by $\Str(m^4)=0$), yet $\varphi'''(x) = -1/x^2 < 0$ causes the right-skewed scalar distribution to have strictly smaller $\int\varphi\,\mathrm{d}\mu_-$ than the symmetric Dirac distribution:
+    \begin{equation}
+      12\sum_i A_{1,i}^{(\mathrm{eff})}\, m_i^2 \ln m_i^2 = \ln\!\left(\frac{11^{44}}{3^9\cdot 5^{20}\cdot 19^{19}}\right) > 0.
+      \label{eq:witness3}
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Subtracting $N_S + 2N_D - 3N_P = 0$ from $N_S - 4N_D + 3N_P = 0$ yields $-6N_D + 6N_P = 0 \implies N_D = N_P$, and hence $N_S = N_D = N_P$. The identical linear elimination on $\sum m_{S,i}^2, \sum m_{D,i}^2, \sum m_{V,i}^2$ gives~\eqref{eq:equal-mean} (Lean~4: \texttt{proca\_unique\_minimal\_uv\_cancel}, \texttt{massive\_n1\_equal\_mean\_collapse}).
+
+(b) For $m^2 = M_0^2 \pm \delta$, $(M_0^2-\delta)^2 + (M_0^2+\delta)^2 = 2M_0^4 + 2\delta^2$. The $2M_0^4$ terms cancel via $\Str(1) = 1-4+3=0$, leaving $\Str(m^4) = 2(\delta_S^2 - 4\delta_F^2 + 3\delta_V^2)$, proving~\eqref{eq:diophantine-str4}.
+Using $(M_0^2-\delta)\ln(M_0^2-\delta) + (M_0^2+\delta)\ln(M_0^2+\delta) = 2M_0^2\ln M_0^2 + \frac{\delta^2}{M_0^2} + O(\delta^4/M_0^6)$ and substituting $\delta_F^2 = \frac{1}{4}(\delta_S^2 + 3\delta_V^2)$ gives $\frac{1}{6}\delta_S^2 + \frac{1}{12}(\delta_S^2+3\delta_V^2) - \frac{1}{2}\delta_V^2 = \frac{1}{4}(\delta_S^2-\delta_V^2)$, proving~\eqref{eq:quad-sign-law} (Lean~4: \texttt{massive\_n1\_two\_copy\_str\_m4\_diophantine}).
+
+(c) For each witness, all five sum rules hold by exact integer arithmetic, and because $\ln(N/D) > 0 \iff N > D$ (strict monotonicity of $\ln$), the signs of~\eqref{eq:witness1}--\eqref{eq:witness3} reduce to pure exact integer inequalities $2^{28}\cdot 3^{15}\cdot 7^7 > 5^{30}$, $17^{34} < 2^{12}\cdot 3^{90}$, and $11^{44} > 3^9\cdot 5^{20}\cdot 19^{19}$, each machine-checked without floating-point arithmetic in Lean~4 (\texttt{witness\_minimal\_uv\_finite\_positive\_sign}, \texttt{witness\_minimal\_uv\_finite\_negative\_sign}, \texttt{witness\_frolov\_fursaev\_all5\_positive}) and SymPy Suite~5 (alongside 25 additional exact-integer checks on the $\delta_V = 0$ Karamata family).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_susy_and_uv_finite_phase.pdf}
+\caption{\textbf{(a)}~$\mathcal{N}=1$ supersymmetric gauge-theory induced-gravity phase diagram in the $(N_C/N_V, \xi)$ plane showing the exact boundary $\xi_{\mathrm{crit}} = \tfrac{1}{4}(1 - N_V/N_C)$, the unconditional $\xi=1/4$ negative-gravity wall, and the $\mathcal{N}=2$, $\mathcal{N}=4$, and MSSM points. \textbf{(b)}~Exact all-5-sum-rule UV-finite induced-gravity sign control at minimal coupling $\xi=0$ ($M_0^2=10, \delta_F=4$) along the $\delta_S^2 + 3\delta_V^2 = 4\delta_F^2$ curve vs.\ $u = \delta_V/\delta_F$, comparing exact $\sum \Aeff m^2\ln m^2$ with the quadratic law $(\delta_S^2-\delta_V^2)/(4M_0^2)$.}
+\label{fig:susy-uv}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Exact all-five-sum-rule UV-finite induced-gravity witnesses ($\Str(1)=\Str(m^2)=\Str(m^4)=\sum\Aeff=\sum\Aeff m^2=0$), machine-checked in Lean~4 and zero-float SymPy Suite~5.}
+\label{tab:witnesses}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Witness & Field Content & Mass-Squared Spectrum ($m_i^2$) & Exact Integer Sign Ratio & $\Gfin$ Sign \\
+\midrule
+Witness 1 ($\xi=0$) & $2\times$ massive $\mathcal{N}=1$ vec & $m_S^2=(3,7),\; m_D^2=(4,6),\; m_V^2=(5,5)$ & $\dfrac{2^{28}\cdot 3^{15}\cdot 7^7}{5^{30}} > 1$ & $\mathbf{> 0}$ \\[6pt]
+Witness 2 ($\xi=0$) & $2\times$ massive $\mathcal{N}=1$ vec & $m_S^2=(8,12),\; m_D^2=(3,17),\; m_V^2=(2,18)$ & $\dfrac{17^{34}}{2^{12}\cdot 3^{90}} < 1$ & $\mathbf{< 0}$ \\[6pt]
+Witness 3 ($\xi=\frac{1}{4}$) & $2$ Dirac + $8$ scalars & $m_D^2=(1,11),\; m_S^2=(3^3, 5^4, 19)$ & $\dfrac{11^{44}}{3^9\cdot 5^{20}\cdot 19^{19}} > 1$ & $\mathbf{> 0}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification Boundary, Reproducibility, and Open Problems}
+\label{sec:verification}
+
+To keep the boundary between machine-checked formal proofs and analytic differential-geometry steps completely transparent, Table~\ref{tab:boundary} summarizes every verified artifact in the companion MIT repository (\url{https://github.com/lluiseriksson/heat-kernel-fermions-induced-gravity-v2}).
+
+\begin{table}[t]
+\centering
+\caption{Exact formalization boundary between machine-checked Lean~4.36.0 proofs, AST-audited zero-float SymPy suites, and analytic proofs in the manuscript.}
+\label{tab:boundary}
+\small
+\begin{tabular}{@{}p{3.4cm}p{5.2cm}p{5.0cm}@{}}
+\toprule
+Pillar / Claim & Machine-Checked in Lean~4.36.0 (Zero Mathlib, 46 Theorems) & Verified in Zero-Float SymPy (6 Suites) / Analytic Proof \\
+\midrule
+Exact rational field \& explicit $\Z[i]$ Clifford algebra & \texttt{Q} ring core (5 lemmas); $4\times 4$ Euclidean $\{\gamma^a,\gamma^b\}=2\delta^{ab}\Id$; $d=4$ chiral trace vanishing vs.\ $d=2$ jump; $S^d$ contraction; mod-8 Bott periodicity & SymPy Suite~1 verifies $d=2,4,6$ Clifford matrices, $\Omega_{ab}\Omega^{ab}=-\frac{d(d-1)}{4}\Id$, and chiral traces; first Bianchi identity proof in Sec.~\ref{sec:clifford} \\
+Arbitrary-$d$ $S^d$ Dirac spectral tower & Inductive Faulhaber $\sum r^2, \sum(2r-1)^2, \sum r^4, \sum(2r-1)^4$; exact $e_1(S^d), e_2(S^d)$ for all $d$; $(d-2)$ cancellation; geometric $=$ spectral $a_2(S^d)$; $d=3$ zero; $d=2,4$ Bernoulli matches & SymPy Suite~2 verifies exact rational $a_0,\dots,a_4$ for $d=2,\dots,12$ and $11/90$ Christensen--Duff anomaly; Poisson summation \& Euler--Maclaurin remainders proved in Sec.~\ref{sec:sphere} \\
+Species ledger, ghost sign, Proca, massive inversion & Ghost disambiguation; Proca--Stueckelberg $-\frac{1}{2}$ \& $n=3$; $O(m^2\ln\Lambda^2)$ sign inversion; unique minimal ray $N_S=N_D=N_P$ & SymPy Suite~3 verifies $e^{-sm^2}$ series cross-term; Feynman--Stueckelberg IBP and $E_1(x)$ / dim-reg expansions proved in Sec.~\ref{sec:massive} \\
+$\mathcal{N}=1,2,4$ SUSY multiplets \& MSSM & All 6 multiplet identities for arbitrary $\xi\in\Q$; $\xi\ge 1/4$ wall; exact MSSM thresholds $37/196$ and $5/26$ & SymPy Suite~4 cross-checks all multiplet formulas, critical couplings, and conformal values \\
+UV-finite No-Go, Diophantine law, all-5 witnesses & Minimal/massless-gauge No-Go; equal-mean collapse; $\delta_S^2+3\delta_V^2=4\delta_F^2$ \& quadratic sign law; exact integer proofs of Witnesses 1, 2, 3 & SymPy Suite~5 cross-checks all 3 witnesses plus 25 exact-integer Karamata family points; Karamata integral convexity proved in Sec.~\ref{sec:uvfinite} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility protocol.}
+From the repository root, the full verification pipeline executes deterministically in under 5~seconds with zero floating-point arithmetic in \texttt{src/} or \texttt{tests/}:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \texttt{cd lean \&\& lean -DwarningAsError=true -o HeatKernelFermions.olean HeatKernelFermions.lean} followed by \texttt{LEAN\_PATH=. lean -DwarningAsError=true AuditAxioms.lean} confirms all 46 audited theorems compile with 0 \texttt{sorry}, 0 warnings, 0 \texttt{native\_decide}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item \texttt{python src/ast\_zero\_float\_audit.py} audits all Python modules under \texttt{src/} and \texttt{tests/} for zero float literals, zero \texttt{float/complex/evalf} calls, and zero floating-point libraries.
+  \item \texttt{python src/exact\_verify.py \&\& pytest -W error -v} executes all 6 exact rational/symbolic verification suites and confirms 8/8 tests pass with warnings promoted to errors.
+\end{enumerate}
+
+\begin{openproblem}[Higher-Order Fermionic $S^d$ Closed Forms, Curved Boundaries, and Two-Loop Stability]
+Three natural analytical extensions remain open beyond the one-loop closed-manifold boundary of this paper:
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+  \item \emph{Explicit closed-form $a_3(S^d,-D_E^2)$ and odd-sphere scalar vs.\ spinor contrast:} Extending Theorem~\ref{thm:sd-duality} to $a_3(S^d)$ for all $d \ge 2$ (noting the $S^3, S^5$ roots $(d-3)(d-5)$) and characterizing which elliptic bundles on odd-dimensional symmetric spaces exhibit exact heat-kernel termination.
+  \item \emph{Boundary-induced Gibbons--Hawking--York matching for chiral bag and APS conditions:} Extending the chiral Weyl and Majorana Pfaffian ledger (Theorems~\ref{thm:weyl-chiral}--\ref{thm:majorana-bott}) to manifolds with boundary $\partial M \neq \emptyset$ to track the ratio between bulk $\int_M \sqrt{g}\,R$ and boundary $2\int_{\partial M}\sqrt{h}\,K$ induced-gravity coefficients.
+  \item \emph{Two-loop stability of minimal-scalar all-5-sum-rule spectra:} Determining whether softly broken massive $\mathcal{N}=1$ vector multiplet spectra satisfying~\eqref{eq:newton-uv-finite}--\eqref{eq:cc-uv-finite} at one loop preserve $\Gfin > 0$ under Yukawa and gauge two-loop mass renormalizations.
+\end{enumerate}
+\end{openproblem}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Version~2 of \texttt{ARR-2025-6D5NJKE4WT856RS8} transforms the original convention-alignment appendix into a self-contained, machine-checked mathematical-physics study of fermionic heat kernels and induced gravity.
+Beyond resolving every technical, notational, regularity, and bibliographic gap of Version~1, we have established:
+(i)~the twisted $\Spin/\Spinc$ Clifford--Lichnerowicz--Bochner derivation, the $d \ge 4$ chiral Weyl equality vs.\ $d=2$ anomaly jump, and the mod-8 Bott classification justifying the $4$D Majorana Pfaffian;
+(ii)~the arbitrary-dimension $S^d$ Dirac spectral tower demonstrating exact odd-sphere termination against even-sphere Bernoulli growth and proving $a_2(S^d,-D_E^2)/\rk(S) = d(d-1)(d-3)(5d+2)/1440$ for all $d \ge 2$;
+(iii)~the off-Einstein Feynman--Stueckelberg Proca coefficient $\Aeff = -1/2$ and exact $O(\Lambda^2)$ vs.\ $O(m^2\ln\Lambda^2)$ sign inversion;
+(iv)~the complete $D=4$ $\mathcal{N}=1,2,4$ supersymmetric multiplet ledger, $\xi \ge 1/4$ wall, and exact MSSM thresholds; and
+(v)~the minimal-scalar/massless-gauge UV-finite No-Go theorem, Karamata convexity criterion, and exact integer-certified all-five-sum-rule witnesses demonstrating that softly broken massive $\mathcal{N}=1$ vector multiplets achieve both $\Gfin > 0$ and $\Gfin < 0$ at purely minimal scalar coupling $\xi = 0$.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

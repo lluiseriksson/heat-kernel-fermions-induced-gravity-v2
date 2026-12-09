@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+lean/*.olean
+lean/audit_axioms.log
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk

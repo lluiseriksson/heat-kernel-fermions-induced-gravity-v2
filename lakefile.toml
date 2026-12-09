@@ -1,0 +1,7 @@
+name = "HeatKernelFermions"
+version = "2.0.0"
+defaultTargets = ["HeatKernelFermions"]
+
+[[lean_lib]]
+name = "HeatKernelFermions"
+srcDir = "lean"
