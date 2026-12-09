@@ -160,7 +160,8 @@ The expansion~\eqref{eq:hk-expansion} in integer powers $s^k$ and the absence of
 \subsection{Twisted Clifford--Lichnerowicz--Bochner Identity and $\Spinc$ Invariance}
 
 Assume $(M,g)$ admits a spin structure (equivalently, its second Stiefel--Whitney class vanishes: $w_2(TM) = 0 \in H^2(M;\Z_2)$) with complex spinor bundle $S \to M$ of rank $\rk(S) = 2^{\lfloor d/2\rfloor}$, or more generally a $\Spinc$ structure (which exists whenever $w_2(TM)$ lifts to an integral class $c_1(L) \in H^2(M;\Z)$, covering every almost-complex or orientable $4$-manifold, including the non-spin manifold $\C\mathbb{P}^2$~\cite{LawsonMichelsohn1989}).
-Let $V \to M$ be an auxiliary Hermitian vector bundle of rank $r = \rk(V)$ equipped with a unitary connection $\nabla^V = d + A$ (combining any gauge bundle and, in the $\Spinc$ case, the $U(1)$ determinant line bundle $L^{1/2}$) with anti-Hermitian curvature $F_{\mu\nu} = [\nabla_\mu^V, \nabla_\nu^V]$.
+Let $V \to M$ be an auxiliary Hermitian vector bundle of rank $r = \rk(V)$ equipped with a unitary connection $\nabla^V = d + A$ with anti-Hermitian curvature $F_{\mu\nu} = [\nabla_\mu^V, \nabla_\nu^V]$.
+On a spin manifold the twisted Dirac bundle is the global tensor product $\mathcal{V} = S \otimes V$; on a non-spin $\Spinc$ manifold (such as $\C\mathbb{P}^2$), $S$ and $L^{1/2}$ exist only locally while the twisted $\Spinc$ bundle $\mathcal{V} = S^c \otimes V_0$ (written locally as $S \otimes V$ with $V = L^{1/2}\otimes V_0$) is globally well-defined with global bundle curvature $\Omega_{\mu\nu}^S + F_{\mu\nu}$.
 
 In a local orthonormal frame $\{e_a\}_{a=1}^d$, the Euclidean Clifford generators $\{\gamma^a\}$ act on $S$ as Hermitian matrices ($(\gamma^a)^\dagger = \gamma^a$) obeying
 \begin{equation}
@@ -211,7 +212,7 @@ The remaining two terms give
   = R_{\mu\nu}{}^{\nu}{}_{\sigma}\gamma^\sigma - R_{\mu\nu\rho}{}^{\nu}\gamma^\rho
   = (-R_{\mu\sigma} - R_{\mu\sigma})\gamma^\sigma = -2 R_{\mu\sigma}\gamma^\sigma,
 \end{equation}
-since $R_{\mu\nu\rho}{}^\nu = R^\nu{}_{\rho\mu\nu} = R_{\mu\rho}$ in convention~\eqref{eq:curvature-conv}.
+since $R_{\mu\nu\rho}{}^\nu = R^\nu{}_{\rho\nu\mu} = R_{\mu\rho}$ in convention~\eqref{eq:curvature-conv}.
 Left-multiplying by $\gamma^\mu$ and symmetrizing via $\gamma^\mu\gamma^\sigma = \tfrac{1}{2}\{\gamma^\mu,\gamma^\sigma\} + \gamma^{\mu\sigma} = g^{\mu\sigma}\Id + \gamma^{\mu\sigma}$ (the antisymmetric part drops against symmetric $R_{\mu\sigma}$) yields $R_{\mu\nu\rho\sigma}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma = -2 R_{\mu\sigma} g^{\mu\sigma}\Id = -2 R\cdot\Id$.
 
 (b) Expanding $D_A^2 = \gamma^\mu\gamma^\nu\nabla_\mu\nabla_\nu$ into symmetric and antisymmetric parts gives
@@ -279,13 +280,14 @@ Version~1 likewise assigned $\Aeff(\mathrm{Majorana}) = +\tfrac{1}{6}$ in $D=4$ 
 \label{thm:majorana-bott}
 In Euclidean signature $(+,\dots,+)$, the irreducible complex spin representation(s) of $\Spin(d)$ classify with Bott period~$8$ as follows~\cite{LawsonMichelsohn1989}:
 \begin{center}
-\small
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lcccccccc@{}}
 \toprule
 $d \bmod 8$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ \\
 \midrule
-$\Spin(d)$ representation type & $\R\oplus\R$ & $\R$ & $\C$ ($S_+^*\!\cong\!S_-$) & $\HH$ & $\HH\oplus\HH$ & $\HH$ & $\C$ ($S_+^*\!\cong\!S_-$) & $\R$ \\
-Strict Euclidean Majorana & Yes (MW) & Yes & No & Sympl.-Maj. & No (OS Pfaffian) & Sympl.-Maj. & No & Yes \\
+$\Spin(d)$ type & $\R\oplus\R$ & $\R$ & $\C$ ($S_+^*\!\cong\!S_-$) & $\HH$ & $\HH\oplus\HH$ & $\HH$ & $\C$ ($S_+^*\!\cong\!S_-$) & $\R$ \\
+Eucl.\ Majorana & Yes (MW) & Yes & Dirac (no MW) & Sympl. & No (OS Pf.) & Sympl. & No & Yes \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -303,9 +305,17 @@ Consequently:
 
 \begin{proof}
 The mod-8 classification follows directly from the Clifford algebra periodicity $\Cl^0_{d,0} \cong \Cl_{0,d-1}$~\cite{LawsonMichelsohn1989} (encoded in Lean~4 as \texttt{bott\_mod8\_majorana\_classification}).
-For part~(b) in $d=4$, in the Weyl basis $\gamma^0 = \bigl(\begin{smallmatrix}0 & I_2\\ I_2 & 0\end{smallmatrix}\bigr)$, $\gamma^k = \bigl(\begin{smallmatrix}0 & -i\sigma_k\\ i\sigma_k & 0\end{smallmatrix}\bigr)$ ($k=1,2,3$), take $\mathcal{C} = \mathrm{diag}(i\sigma_2, -i\sigma_2)$. One checks directly that $\mathcal{C}^T = -\mathcal{C}$, $\mathcal{C}^\dagger \mathcal{C} = \Id_4$, and $\mathcal{C}\gamma^\mu \mathcal{C}^{-1} = -(\gamma^\mu)^T$ for $\mu=0,1,2,3$.
-Integration by parts on closed $(M,g)$ gives $\int \psi_1^T \mathcal{C} D_E \psi_2 = -\int (D_E \psi_1)^T \mathcal{C} \psi_2 = -\int \psi_2^T \mathcal{C} D_E \psi_1$ (the minus sign from $\partial_\mu \to -\partial_\mu$ combines with $\mathcal{C}\gamma^\mu = -(\mathcal{C}\gamma^\mu)^T$, while $\mathcal{C} m$ is already antisymmetric because $\mathcal{C}^T = -\mathcal{C}$).
-Hence $\mathcal{C}(D_E + m)$ is skew-symmetric, its formal Grassmann integral is $\Pf(\mathcal{C}(D_E+m))$ obeying $\Pf^2 = \det(\mathcal{C}(D_E+m)) = \det(D_E+m)$ (since $\det\mathcal{C} = 1$), and taking the modulus yields $|Z_M| = \det^{1/4}(P_D)$ and $W_{\mathrm{Maj}}^{\mathrm{mod}} = -\tfrac{1}{4}\ln\det P_D = \tfrac{1}{2} W_{\mathrm{Dirac}}^{\mathrm{mod}}$.
+For part~(b) in $d=4$, in the Weyl basis $\gamma^0 = \bigl(\begin{smallmatrix}0 & I_2\\ I_2 & 0\end{smallmatrix}\bigr)$, $\gamma^k = \bigl(\begin{smallmatrix}0 & -i\sigma_k\\ i\sigma_k & 0\end{smallmatrix}\bigr)$ ($k=1,2,3$), take $\mathcal{C} = \mathrm{diag}(i\sigma_2, -i\sigma_2)$. One checks directly that $\mathcal{C}^T = -\mathcal{C}$, $\mathcal{C}^\dagger \mathcal{C} = \Id_4$, and $\mathcal{C}\gamma^\mu \mathcal{C}^{-1} = -(\gamma^\mu)^T$ for $\mu=0,1,2,3$, which implies $(\mathcal{C}\gamma^\mu)^T = (\gamma^\mu)^T\mathcal{C}^T = (-\mathcal{C}\gamma^\mu\mathcal{C}^{-1})(-\mathcal{C}) = +\mathcal{C}\gamma^\mu$ (symmetric!).
+Because $\mathcal{C}$ is parallel ($\nabla_\mu \mathcal{C} = 0$, since $\mathcal{C}\Sigma_{ab}\mathcal{C}^{-1} = -\Sigma_{ab}^T$ for all $\Spin(4)$ generators $\Sigma_{ab} = \tfrac{1}{2}\gamma_{ab}$) and $\nabla_\mu\gamma^\nu = 0$, the covariant divergence of $\psi_1^T \mathcal{C}\gamma^\mu \psi_2$ satisfies $\nabla_\mu(\psi_1^T\mathcal{C}\gamma^\mu\psi_2) = (\nabla_\mu\psi_1)^T\mathcal{C}\gamma^\mu\psi_2 + \psi_1^T\mathcal{C}\gamma^\mu\nabla_\mu\psi_2$.
+Integrating over closed $(M,g)$ for commuting test spinors $\psi_1,\psi_2$ gives
+\begin{equation}
+  \int_M \sqrt{g}\,\psi_1^T \mathcal{C} D_E \psi_2
+  = -\int_M \sqrt{g}\,(\nabla_\mu \psi_1)^T \mathcal{C}\gamma^\mu \psi_2
+  = -\int_M \sqrt{g}\,\psi_2^T (\mathcal{C}\gamma^\mu)^T \nabla_\mu \psi_1
+  = -\int_M \sqrt{g}\,\psi_2^T \mathcal{C} D_E \psi_1,
+\end{equation}
+while $\mathcal{C} m$ is already skew-symmetric by $\mathcal{C}^T = -\mathcal{C}$.
+Hence $\mathcal{C}(D_E + m)$ is strictly skew-symmetric on $L^2(M,S)$ on any closed spin $4$-manifold, its formal Grassmann integral is $\Pf(\mathcal{C}(D_E+m))$ obeying $\Pf^2 = \det(\mathcal{C}(D_E+m)) = \det(D_E+m)$ (since $\det\mathcal{C} = 1$), and taking the modulus yields $|Z_M| = \det^{1/4}(P_D)$ and $W_{\mathrm{Maj}}^{\mathrm{mod}} = -\tfrac{1}{4}\ln\det P_D = \tfrac{1}{2} W_{\mathrm{Dirac}}^{\mathrm{mod}}$.
 \end{proof}
 
 \section{Arbitrary-Dimension $S^d$ Dirac Spectral Tower: Odd-Sphere Termination vs.\ Even-Sphere Bernoulli Growth}
@@ -438,11 +448,11 @@ $2$ & even & $2$ & $1$ & $-\frac{1}{6}$ & $-\frac{1}{60}$ & $-\frac{1}{252}$ & $
 $3$ & odd  & $2$ & $1$ & $-\frac{1}{2}$ & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ \\
 $4$ & even & $4$ & $1$ & $-1$ & $\frac{11}{60}$ & $\frac{31}{1260}$ & $\frac{41}{5040}$ \\
 $5$ & odd  & $4$ & $1$ & $-\frac{5}{3}$ & $\frac{3}{4}$ & $\mathbf{0}$ & $\mathbf{0}$ \\
-$6$ & even & $8$ & $1$ & $-\frac{5}{2}$ & $2$ & $-\frac{191}{504}$ & $-\frac{47}{1008}$ \\
+$6$ & even & $8$ & $1$ & $-\frac{5}{2}$ & $2$ & $-\frac{191}{504}$ & $-\frac{289}{5040}$ \\
 $7$ & odd  & $8$ & $1$ & $-\frac{7}{2}$ & $\frac{259}{60}$ & $-\frac{15}{8}$ & $\mathbf{0}$ \\
 $8$ & even & $16$ & $1$ & $-\frac{14}{3}$ & $\frac{49}{6}$ & $-6$ & $\frac{2497}{2160}$ \\
 $9$ & odd  & $16$ & $1$ & $-6$ & $\frac{141}{10}$ & $-\frac{3229}{210}$ & $\frac{105}{16}$ \\
-$10$ & even & $32$ & $1$ & $-\frac{15}{2}$ & $\frac{91}{4}$ & $-\frac{205}{6}$ & $\frac{239}{10}$ \\
+$10$ & even & $32$ & $1$ & $-\frac{15}{2}$ & $\frac{91}{4}$ & $-\frac{205}{6}$ & $24$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -456,7 +466,7 @@ $10$ & even & $32$ & $1$ & $-\frac{15}{2}$ & $\frac{91}{4}$ & $-\frac{205}{6}$ &
 
 \begin{proposition}[General-Dimension Dirac-to-Scalar Ratio and Uniqueness of $d=4$ Conformal Decoupling]
 \label{prop:dim-ratios}
-In arbitrary dimension $d \ge 2$, the per-species induced-gravity curvature coefficients satisfy
+In arbitrary dimension $d \ge 2$, define the per-species signed $a_1$ curvature coefficient $\Aeff \equiv +a_{1,R}(P_0)$ for a real bosonic minimal Laplace-type operator and $\Aeff \equiv -a_{1,R}(-D_E^2)$ for a Dirac spinor (whose $D=4$ proper-time induced-gravity extraction is detailed in Section~\ref{sec:massive}). Then
 \begin{equation}
   \Aeff(\text{Dirac}, d) = \frac{2^{\lfloor d/2\rfloor}}{12}, \qquad
   \frac{\Aeff(\text{Dirac}, d)}{\Aeff(\text{min.\ real scalar}, d)} = 2^{\lfloor d/2\rfloor - 1},
@@ -513,13 +523,13 @@ We now resolve this notation cleanly and extend the spin-$1$ ledger to massive P
 \label{prop:ghost-proca}
 On any smooth closed Riemannian $4$-manifold $(M,g)$ (with no Einstein restriction):
 \begin{enumerate}[label=(\alph*),leftmargin=1.8em]
-  \item \textbf{(Massless spin-1 in Feynman gauge $\alpha = 1$)} Per Lie-algebra generator, the $1$-form Hodge--de~Rham operator $(P_1)_\mu{}^\nu = -\delta_\mu^\nu\nabla^2 + R_\mu{}^\nu$ has $a_{1,R}(P_1) = (\tfrac{4}{6} - 1) = -\tfrac{1}{3}$, while the complex Faddeev--Popov ghost $P_{\mathrm{gh}} = -\nabla^2$ has \emph{strictly positive} heat-kernel trace $a_{1,R}(P_{\mathrm{gh}}^{\mathrm{complex}}) = 2\cdot\tfrac{1}{6} = +\tfrac{1}{3}$. Because $W_{\mathrm{gauge}} = \tfrac{1}{2}\ln\det P_1 - \ln\det P_{\mathrm{gh}}$ enters with a minus sign for the ghost,
+  \item \textbf{(Massless spin-1 in Feynman gauge $\alpha = 1$)} Per Lie-algebra generator, the $1$-form Hodge--de~Rham operator $(P_1)_\mu{}^\nu = -\delta_\mu^\nu\nabla^2 + R_\mu{}^\nu$ has $a_{1,R}(P_1) = (\tfrac{4}{6} - 1) = -\tfrac{1}{3}$, while a real scalar ghost $P_{\mathrm{gh}}^{\mathrm{real}} = -\nabla^2$ has strictly positive heat-kernel trace $a_{1,R}(P_{\mathrm{gh}}^{\mathrm{real}}) = +\tfrac{1}{6}$ (equivalently, the rank-$2$ complex ghost operator $P_{\mathrm{gh}}^{\mathrm{complex}}$ has $a_{1,R}(P_{\mathrm{gh}}^{\mathrm{complex}}) = +\tfrac{1}{3}$). Because the Faddeev--Popov ghost enters $W_{\mathrm{gauge}} = \tfrac{1}{2}\ln\det P_1 - \ln\det P_{\mathrm{gh}}^{\mathrm{real}} = \tfrac{1}{2}\ln\det P_1 - \tfrac{1}{2}\ln\det P_{\mathrm{gh}}^{\mathrm{complex}}$ with a minus sign,
   \begin{equation}
     \Aeff(\text{massless gauge+ghost},\,\alpha=1) = a_{1,R}(P_1) - a_{1,R}(P_{\mathrm{gh}}^{\mathrm{complex}}) = -\frac{1}{3} - \frac{1}{3} = -\frac{2}{3}.
     \label{eq:gauge-feynman-fix}
   \end{equation}
   (For the gauge-parameter artifact $\Aeff(D,\alpha) = (D-9+\alpha^{D/2-1})/6$ outside $\alpha=1$, see~\cite{Eriksson2026HeatKernelGauge}.)
-  \item \textbf{(Massive spin-1 Proca field in Feynman--Stueckelberg gauge)} Introducing a Stueckelberg scalar $\phi$ of mass $m_V > 0$ with gauge-fixing term $\mathcal{L}_{\mathrm{gf}} = \tfrac{1}{2}(\nabla^\mu A_\mu + m_V \phi)^2$ diagonalizes the quadratic Proca action into three strictly minimal Laplace-type operators on \emph{any} closed Riemannian $4$-manifold:
+  \item \textbf{(Massive spin-1 Proca field in Feynman--Stueckelberg gauge)} Introducing a Stueckelberg scalar $\phi$ of mass $m_V > 0$ with gauge-fixing term $\mathcal{L}_{\mathrm{gf}} = \tfrac{1}{2}(\nabla^\mu A_\mu - m_V \phi)^2$ diagonalizes the quadratic Proca action into three strictly minimal Laplace-type operators on \emph{any} closed Riemannian $4$-manifold:
   \begin{equation}
     P_1^{(m_V)} = -\delta_\mu^\nu \nabla^2 + R_\mu{}^\nu + m_V^2\delta_\mu^\nu, \quad
     P_\phi^{(m_V)} = -\nabla^2 + m_V^2, \quad
@@ -537,9 +547,9 @@ On any smooth closed Riemannian $4$-manifold $(M,g)$ (with no Einstein restricti
 \end{proposition}
 
 \begin{proof}
-Part~(a) evaluates~\eqref{eq:a1-def} directly for $X_1 = R_\mu{}^\nu$ ($\tr X_1 = R$) and $X_{\mathrm{gh}} = 0$ ($\tr \Id_{\mathrm{gh}} = 2$ for a complex scalar) and combines them with the relative sign in $W_{\mathrm{gauge}} = \tfrac{1}{2}\ln\det P_1 - \ln\det P_{\mathrm{gh}}$.
-For part~(b), the Stueckelberg action $S_{\mathrm{St}} = \int \sqrt{g}\big[\tfrac{1}{4}F_{\mu\nu}F^{\mu\nu} + \tfrac{1}{2}(m_V A_\mu - \partial_\mu\phi)^2 + \tfrac{1}{2}(\nabla^\mu A_\mu + m_V\phi)^2\big]$ integrates by parts on $\partial M = \emptyset$: the cross-term $-m_V A_\mu\nabla^\mu\phi + m_V\phi\nabla^\mu A_\mu = m_V\nabla^\mu(\phi A_\mu)$ is a total divergence and vanishes identically on \emph{any} closed manifold, while $\tfrac{1}{4}F_{\mu\nu}F^{\mu\nu} + \tfrac{1}{2}(\nabla^\mu A_\mu)^2 = \tfrac{1}{2}A^\mu(-\delta_\mu^\nu\nabla^2 + R_\mu{}^\nu)A_\nu$ via $[\nabla_\mu,\nabla_\nu]A^\nu = -R_{\mu\nu}A^\nu$.
-Under $\delta A_\mu = \partial_\mu \omega$, $\delta\phi = m_V\omega$, the gauge-fixing variation $\delta(\nabla^\mu A_\mu + m_V\phi) = (\nabla^2 + m_V^2)\omega = -(-\nabla^2 + m_V^2)\omega$ produces the complex Faddeev--Popov ghost $P_{\mathrm{gh}}^{(m_V)} = -\nabla^2 + m_V^2$.
+Part~(a) evaluates~\eqref{eq:a1-def} directly for $X_1 = R_\mu{}^\nu$ ($\tr X_1 = R$) and $X_{\mathrm{gh}} = 0$ ($\tr \Id_{\mathrm{gh}}^{\mathrm{complex}} = 2$) and combines them with the relative sign in $W_{\mathrm{gauge}} = \tfrac{1}{2}\ln\det P_1 - \tfrac{1}{2}\ln\det P_{\mathrm{gh}}^{\mathrm{complex}}$.
+For part~(b), the Stueckelberg action $S_{\mathrm{St}} = \int \sqrt{g}\big[\tfrac{1}{4}F_{\mu\nu}F^{\mu\nu} + \tfrac{1}{2}(m_V A_\mu - \partial_\mu\phi)^2 + \tfrac{1}{2}(\nabla^\mu A_\mu - m_V\phi)^2\big]$ integrates by parts on $\partial M = \emptyset$: the cross-terms $-m_V A_\mu\partial^\mu\phi - m_V\phi\nabla^\mu A_\mu = -m_V\nabla^\mu(\phi A_\mu)$ form an exact total divergence and vanish identically on \emph{any} closed manifold, while $\tfrac{1}{4}F_{\mu\nu}F^{\mu\nu} + \tfrac{1}{2}(\nabla^\mu A_\mu)^2 = \tfrac{1}{2}A^\mu(-\delta_\mu^\nu\nabla^2 + R_\mu{}^\nu)A_\nu$ via $[\nabla_\mu,\nabla_\nu]A^\nu = -R_{\mu\nu}A^\nu$.
+Under $\delta A_\mu = \partial_\mu \omega$, $\delta\phi = m_V\omega$, the gauge-fixing variation $\delta(\nabla^\mu A_\mu - m_V\phi) = (\nabla^2 - m_V^2)\omega = -(-\nabla^2 + m_V^2)\omega$ produces the complex Faddeev--Popov ghost operator $P_{\mathrm{gh}}^{(m_V)} = -\nabla^2 + m_V^2$.
 All three operators in~\eqref{eq:proca-ops} are strictly minimal Laplace-type with identical mass $m_V^2$; summing their $a_0$ and $a_1$ traces yields $4+1-2=3$ and~\eqref{eq:proca-a1} (Lean~4: \texttt{ghost\_sign\_disambiguation}, \texttt{proca\_stueckelberg\_a1\_exact}).
 \end{proof}
 
@@ -727,8 +737,7 @@ A finite sum of non-negative numbers vanishes if and only if each term vanishes 
 Hence every massive species has $A_{1,i}^{(\mathrm{eff})} = 0$, so $\sum_i A_{1,i}^{(\mathrm{eff})} m_i^2 \ln m_i^2 = 0$ identically.
 \end{proof}
 
-When negative-$A_1$ massive species \emph{are} present (either non-minimal scalars $\xi_s > 1/6$ or massive Proca vectors $\Aeff = -1/2$), we partition the massive spectrum into positive-weight species ($w_i = A_{1,i}^{(\mathrm{eff})} > 0$, masses $m_i > 0$) and negative-weight species ($u_j = -A_{1,j}^{(\mathrm{eff})} > 0$, masses $M_j > 0$).
-Under~\eqref{eq:newton-uv-finite}, $W \equiv \sum_i w_i = \sum_j u_j > 0$, defining two normalized discrete probability measures on $(0,\infty)$:
+When negative-$A_1$ massive species \emph{are} present (either non-minimal scalars $\xi_s > 1/6$ or massive Proca vectors $\Aeff = -1/2$), assume that any massless species contribute zero net curvature divergence ($\sum_{m_i = 0} A_{1,i}^{(\mathrm{eff})} = 0$, or are absent), so that~\eqref{eq:newton-uv-finite} holds on the massive sector alone. Partitioning the massive spectrum into positive-weight species ($w_i = A_{1,i}^{(\mathrm{eff})} > 0$, masses $m_i > 0$) and negative-weight species ($u_j = -A_{1,j}^{(\mathrm{eff})} > 0$, masses $M_j > 0$), equation~\eqref{eq:newton-uv-finite} gives $W \equiv \sum_i w_i = \sum_j u_j > 0$, defining two normalized discrete probability measures on $(0,\infty)$:
 \begin{equation}
   \mu_+ \equiv \frac{1}{W}\sum_i w_i\, \delta_{m_i^2}, \qquad
   \mu_- \equiv \frac{1}{W}\sum_j u_j\, \delta_{M_j^2},
@@ -868,7 +877,7 @@ UV-finite No-Go, Diophantine law, all-5 witnesses & Minimal/massless-gauge No-Go
 \paragraph{Reproducibility protocol.}
 From the repository root, the full verification pipeline executes deterministically in under 5~seconds with zero floating-point arithmetic in \texttt{src/} or \texttt{tests/}:
 \begin{enumerate}[leftmargin=1.8em]
-  \item \texttt{cd lean \&\& lean -DwarningAsError=true -o HeatKernelFermions.olean HeatKernelFermions.lean} followed by \texttt{LEAN\_PATH=. lean -DwarningAsError=true AuditAxioms.lean} confirms all 46 audited theorems compile with 0 \texttt{sorry}, 0 warnings, 0 \texttt{native\_decide}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item \texttt{cd lean \&\& lean -DwarningAsError=true -o HeatKernelFermions.olean}\\ \texttt{HeatKernelFermions.lean}, followed by \texttt{LEAN\_PATH=. lean -DwarningAsError=true AuditAxioms.lean}, confirms all 46 audited theorems compile with 0 \texttt{sorry}, 0 warnings, 0 \texttt{native\_decide}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}.
   \item \texttt{python src/ast\_zero\_float\_audit.py} audits all Python modules under \texttt{src/} and \texttt{tests/} for zero float literals, zero \texttt{float/complex/evalf} calls, and zero floating-point libraries.
   \item \texttt{python src/exact\_verify.py \&\& pytest -W error -v} executes all 6 exact rational/symbolic verification suites and confirms 8/8 tests pass with warnings promoted to errors.
 \end{enumerate}

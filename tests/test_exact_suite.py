@@ -33,6 +33,8 @@ def test_suite2_sd_dirac_tower_and_odd_termination() -> None:
     assert res["sd_table"]["5"]["a3"] == "0"
     assert res["sd_table"]["4"]["a2"] == "11/60"
     assert res["sd_table"]["4"]["a3"] == "31/1260"
+    assert res["sd_table"]["6"]["a4"] == "-289/5040"
+    assert res["sd_table"]["10"]["a4"] == "24"
 
 
 def test_suite3_species_proca_and_massive_cross_term() -> None:

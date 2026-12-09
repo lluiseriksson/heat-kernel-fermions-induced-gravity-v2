@@ -134,17 +134,18 @@ ax2.plot(u_vals, exact_sign_vals, color="#1f4e79", lw=2.2, label=r"Exact $\sum_i
 ax2.plot(u_vals, quad_approx_vals, color="#b03a2e", lw=1.4, ls="--", label=r"Quadratic law $(\delta_S^2 - \delta_V^2)/(4 M_0^2)$")
 ax2.fill_between(u_vals, 0, exact_sign_vals, where=[v >= 0 for v in exact_sign_vals], color="#d4efdf", alpha=0.7)
 ax2.fill_between(u_vals, 0, exact_sign_vals, where=[v < 0 for v in exact_sign_vals], color="#fadbd8", alpha=0.7)
-# Annotate Witness 1 (u=0) and Witness 2 (u=8/7 = 1.1429) locations along u-axis
+# Annotate u=0 (Witness 1 ratio) and u=8/7 (Witness 2 ratio) cleanly without x-axis overlap
 ax2.scatter([0.0], [exact_sign_vals[0]], color="#1e8449", s=45, zorder=6)
-ax2.annotate(r"Witness 1 ($\delta_V=0$, $G_{\mathrm{ind}}>0$)", xy=(0.0, exact_sign_vals[0]), xytext=(0.12, 1.85),
-             fontsize=8.0, color="#1e8449", arrowprops=dict(arrowstyle="->", lw=0.9, color="#1e8449"))
+ax2.annotate(r"$u=0$ (Witness 1 ratio, $G_{\mathrm{ind}}>0$)", xy=(0.0, exact_sign_vals[0]), xytext=(0.14, 1.80),
+             fontsize=7.8, color="#1e8449", arrowprops=dict(arrowstyle="->", lw=0.9, color="#1e8449"))
 u_w2 = 8.0 / 7.0
 idx_w2 = int(np.argmin(np.abs(u_vals - u_w2)))
 ax2.scatter([u_w2], [exact_sign_vals[idx_w2]], color="#922b21", s=45, zorder=6)
-ax2.annotate(r"Witness 2 ($\delta_V/\delta_F=\frac{8}{7}$, $G_{\mathrm{ind}}<0$)", xy=(u_w2, exact_sign_vals[idx_w2]),
-             xytext=(0.38, -0.75), fontsize=8.0, color="#922b21",
+ax2.annotate(r"$u=\frac{8}{7}$ (Witness 2 ratio, $G_{\mathrm{ind}}<0$)", xy=(u_w2, exact_sign_vals[idx_w2]),
+             xytext=(0.18, -0.52), fontsize=7.8, color="#922b21",
              arrowprops=dict(arrowstyle="->", lw=0.9, color="#922b21"))
 
+ax2.set_ylim(-0.78, 2.35)
 ax2.set_xlabel(r"Proca-to-fermion splitting ratio $u = \delta_V / \delta_F$")
 ax2.set_ylabel(r"Finite Newton coefficient $\sum_i A_{1,i}^{(\mathrm{eff})} m_i^2 \ln m_i^2$")
 ax2.set_title(r"(b) All-5-Sum-Rule UV-Finite Sign Control ($M_0^2=10, \delta_F=4, \xi=0$)")

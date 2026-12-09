@@ -15,6 +15,6 @@
 \contentsline {section}{\numberline {6}UV-Finite Sakharov--Frolov--Fursaev Induced Gravity: No-Go Theorem, Karamata Convexity Criterion, and Exact All-5-Sum-Rule Witnesses}{16}{section.6}%
 \contentsline {subsection}{\numberline {6.1}No-Go Theorem and Karamata--Jensen Convexity Sign Criterion}{17}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Softly Broken Massive $\mathcal {N}=1$ Vector Multiplets and All-5-Sum-Rule Exact Integer Witnesses}{18}{subsection.6.2}%
-\contentsline {section}{\numberline {7}Formal Verification Boundary, Reproducibility, and Open Problems}{19}{section.7}%
+\contentsline {section}{\numberline {7}Formal Verification Boundary, Reproducibility, and Open Problems}{20}{section.7}%
 \contentsline {paragraph}{Reproducibility protocol.}{20}{section*.3}%
-\contentsline {section}{\numberline {8}Conclusion}{21}{section.8}%
+\contentsline {section}{\numberline {8}Conclusion}{22}{section.8}%
