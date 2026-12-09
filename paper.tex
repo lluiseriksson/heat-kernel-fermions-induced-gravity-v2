@@ -71,7 +71,7 @@ Twisted Spinors, Arbitrary-Dimension $S^d$ Spectral Towers, Supersymmetric Multi
 \begin{abstract}
 We present a self-contained, formally verified Version~2 upgrade of the Euclidean one-loop induced-gravity heat-kernel study \texttt{ARR-2025-6D5NJKE4WT856RS8}, establishing five mathematically distinct theorem packages focused on spinor geometry, arbitrary-dimension spectral towers, massive and Proca fields, supersymmetric multiplets, and ultraviolet-finite mass sum rules.
 First, on any smooth closed Riemannian $d$-manifold ($d \ge 2$) with a $\Spin$ or $\Spinc$ structure (including non-spin manifolds such as $\C\mathbb{P}^2$), we give a complete derivation of the twisted Clifford--Lichnerowicz--Bochner identity $-D_A^2 = -\nabla^2 + \tfrac{1}{4}R\cdot\Id - \tfrac{1}{2}F_{\mu\nu}\gamma^{\mu\nu}$, prove that the chiral Weyl Laplacians $P_\pm = D_\pm^\dagger D_\pm$ satisfy $a_1(P_+) = a_1(P_-)$ identically for all even $d \ge 4$ even with arbitrary gauge curvature $F_{\mu\nu}$ while exhibiting an exact Atiyah--Singer jump $\tr(\gamma_*\gamma^{01}) = 2i \neq 0$ at $d=2$, and classify Euclidean Majorana reality modulo~$8$ to justify the $d=4$ Osterwalder--Schrader Pfaffian halving rule.
-Second, from the exact Camporesi--Higuchi Dirac spectrum on the unit round sphere $S^d$ for arbitrary $d \ge 2$, we prove the universal elementary-symmetric cancellation $e_1(S^d) = d(d-1)(d-2)/24 \implies a_1(S^d,-D_E^2)/\rk(S) = -d(d-1)/12$, establish an \emph{Odd-Sphere Termination vs.\ Even-Sphere Bernoulli Growth Duality} proving $a_k(S^{2m+1},-D_E^2) = 0$ identically for all $k \ge m+1$ contrasted with an exact non-terminating Bernoulli tower on $S^{2m}$, and prove the universal closed-form identity $a_2(S^d,-D_E^2)/\rk(S) = d(d-1)(d-3)(5d+2)/1440$ matching the geometric Gilkey--Vassilevich invariant for all $d \ge 2$ and the $11/90$ Christensen--Duff $4$D Dirac trace anomaly.
+Second, from the exact Camporesi--Higuchi Dirac spectrum on the unit round sphere $S^d$ for arbitrary $d \ge 2$, we prove the universal elementary-symmetric formula $e_1(S^d) = d(d-1)(d-2)/24$ and exact $(d-2)$ cancellation yielding $a_1(S^d,-D_E^2)/\rk(S) = -d(d-1)/12$ for all $d \ge 3$ (with $d=2$ recovered via the $B_2$ Bernoulli term), establish an \emph{Odd-Sphere Termination vs.\ Even-Sphere Bernoulli Growth Duality} proving $a_k(S^{2m+1},-D_E^2) = 0$ identically for all $k \ge m+1$ contrasted with an exact non-terminating Bernoulli tower on $S^{2m}$, and prove the universal closed-form identity $a_2(S^d,-D_E^2)/\rk(S) = d(d-1)(d-3)(5d+2)/1440$ matching the geometric Gilkey--Vassilevich invariant for all $d \ge 2$ and the $11/90$ Christensen--Duff $4$D Dirac trace anomaly.
 Third, we disambiguate Version~1's Faddeev--Popov ghost trace sign notation, prove that massive spin-$1$ Proca fields in Feynman--Stueckelberg gauge yield $\Aeff(\mathrm{Proca}) = -1/2$ on arbitrary closed $4$-manifolds without Einstein restrictions, and prove the exact sign inversion between proper-time $O(\Lambda^2)$ and logarithmic $O(m^2\ln(\Lambda^2/m^2))$ (and dimensional-regularization) induced gravity.
 Fourth, we classify all $D=4$ $\mathcal{N}=1,2,4$ supersymmetric multiplets---highlighting the minimal-scalar cancellation $\Aeff = -\xi$ for massive $\mathcal{N}=1$ vector multiplets---prove the $\mathcal{N}=1$ phase boundary $\xi_{\mathrm{crit}} = \tfrac{1}{4}(1 - N_V/N_C)$ with an unconditional negative-gravity wall at $\xi \ge 1/4$, and determine the exact MSSM thresholds $\xi_{\mathrm{crit}} = 37/196$ ($N_C=49$) and $5/26$ ($N_C=52$).
 Fifth, we prove a no-go theorem forbidding UV-finite Sakharov induced gravity when all scalars satisfy $\xi_s \le 1/6$ and all gauge bosons are massless, establish a Karamata--Jensen convexity sign criterion for $\Gfin$, and construct three exact integer-certified all-five-sum-rule witnesses ($\Str(1)=\Str(m^2)=\Str(m^4)=\sum\Aeff=\sum\Aeff m^2=0$) proving that both $\Gfin > 0$ and $\Gfin < 0$ are realized at purely minimal coupling $\xi=0$ via softly broken massive $\mathcal{N}=1$ vector multiplets ($2^{28}\cdot 3^{15}\cdot 7^7 > 5^{30}$ and $17^{34} < 2^{12}\cdot 3^{90}$), alongside a skewness-driven Frolov--Fursaev positive witness at $\xi=1/4$ ($11^{44} > 3^9\cdot 5^{20}\cdot 19^{19}$).
@@ -229,9 +229,9 @@ Substituting $X_A$ into~\eqref{eq:a1-def} gives $a_1(x,-D_A^2) = \tr_{S\otimes V
 \subsection{Chiral Weyl Bundles: Exact $d \ge 4$ Equality vs.\ the $d = 2$ Anomaly Jump}
 
 Version~1 assigned $\Aeff(\mathrm{Weyl}) = +\tfrac{1}{6}$ in $D=4$ merely by halving the Dirac entry, without analyzing chiral bundle operators or checking whether background gauge twists break chiral symmetry in~$a_1$.
-In any even dimension $d = 2m$, the chirality operator
+In any even dimension $d = 2m$, labeling the local orthonormal frame by $a \in \{0,1,\dots,2m-1\}$, the chirality operator
 \begin{equation}
-  \gamma_* \equiv (-i)^m \gamma^1 \gamma^2 \cdots \gamma^{2m}
+  \gamma_* \equiv (-i)^m \gamma^0 \gamma^1 \cdots \gamma^{2m-1}
   \label{eq:chirality-op}
 \end{equation}
 is Hermitian, satisfies $\gamma_*^2 = \Id$ and $\{\gamma_*, \gamma^\mu\} = 0$, and splits $S = S_+ \oplus S_-$ via projectors $\Pi_\pm = \tfrac{1}{2}(\Id \pm \gamma_*)$ of rank $2^{m-1}$.
@@ -293,7 +293,7 @@ Eucl.\ Majorana & Yes (MW) & Yes & Dirac (no MW) & Sympl. & No (OS Pf.) & Sympl.
 \end{center}
 Consequently:
 \begin{enumerate}[label=(\alph*),leftmargin=1.8em]
-  \item For $d \equiv 0,1,7 \pmod 8$, a real structure $J: S \to S$ ($J^2 = +\Id$) defines a genuine real Euclidean Majorana spinor bundle $S_\R$ of real rank $\rk_\R(S_\R) = 2^{\lfloor d/2\rfloor}$, halving the complex Grassmann degrees of freedom.
+  \item For $d \equiv 0,1,7 \pmod 8$, a real structure $J: S \to S$ ($J^2 = +\Id$) defines a genuine real Euclidean Majorana spinor bundle $S_\R$ of real rank $\rk_\R(S_\R) = 2^{\lfloor d/2\rfloor}$ (and Majorana--Weyl for $d \equiv 0 \pmod 8$). At $d \equiv 2 \pmod 8$, $S_+^* \cong S_-$ forbids chiral Majorana--Weyl spinors, while $\Cl_{2,0} \cong M_2(\R)$ still admits a real $2$-component Euclidean Majorana Dirac spinor ($\gamma^0=\sigma_1, \gamma^1=\sigma_3$). In all such real-structure cases, the complex Grassmann degrees of freedom are halved directly.
   \item For $d = 4$ ($d \equiv 4 \pmod 8$), both $S_+$ and $S_-$ are quaternionic ($\HH$), so no real $4$-component spinor exists in Euclidean signature. Instead, by the Osterwalder--Schrader / Nicolai holomorphic Grassmann construction~\cite{OsterwalderSchrader1973,Nicolai1978}, a $4$D Majorana fermion is defined via a single independent Grassmann spinor $\psi$ (without independent $\bar\psi$) with Euclidean action $S_M = \tfrac{1}{2}\int_M \sqrt{g}\,\psi^T \mathcal{C}(D_E + m)\psi$, where the charge-conjugation matrix $\mathcal{C}$ satisfies $\mathcal{C}^T = -\mathcal{C}$ and $\mathcal{C}\gamma^\mu\mathcal{C}^{-1} = -(\gamma^\mu)^T$, making $\mathcal{C}(D_E + m)$ skew-symmetric as a bilinear form on $L^2(M,S)$. Its path integral evaluates to the Pfaffian
   \begin{equation}
     Z_M = \Pf\!\big(\mathcal{C}(D_E + m)\big), \qquad |Z_M|^2 = |\det(D_E + m)| = \det^{1/2}(P_D),
@@ -577,13 +577,13 @@ Consider a species $i$ of mass $m_i > 0$ governed by minimal Laplace-type operat
     \label{eq:Gind-massive}
   \end{equation}
   For every massive species with $A_{1,i}^{(\mathrm{eff})} \neq 0$, the logarithmic $O(m_i^2\ln(\Lambda^2/m_i^2))$ contribution to $1/(16\pi\Gind)$ carries the \textbf{strictly opposite sign} to the quadratic $O(\Lambda^2)$ contribution (arising from the exact cross-term $-m_i^2 a_{1,R}$ in $a_2(P_{i,0}+m_i^2)$).
-  \item In dimensional regularization ($d = 4 - 2\epsilon$, renormalization scale $\mu$), all $\Lambda^2$ power divergences vanish identically, and the exact $\Gamma(\epsilon)$ pole produces
+  \item In fixed-rank dimensional reduction (DRED, $d = 4 - 2\epsilon$ holding the $D=4$ field ranks and coefficients $A_{1,i}^{(\mathrm{eff})}$ fixed, renormalization scale $\mu$), all $\Lambda^2$ power divergences vanish identically, and the exact $\Gamma(\epsilon-1)$ pole produces
   \begin{equation}
-    \left.\frac{1}{16\pi \Gind}\right|_{\mathrm{dim.\,reg.}}
+    \left.\frac{1}{16\pi \Gind}\right|_{\mathrm{DRED}}
     = -\frac{1}{32\pi^2}\sum_i A_{1,i}^{(\mathrm{eff})}\, m_i^2 \left[\frac{1}{\epsilon} + \ln\!\left(\frac{4\pi\mu^2}{m_i^2}\right) - \gamma_E + 1\right],
     \label{eq:Gind-dimreg}
   \end{equation}
-  confirming both that bare $\Lambda^2$ coefficients are scheme-dependent and that the universal logarithmic running $\mu\frac{\mathrm{d}}{\mathrm{d}\mu}\big(\frac{1}{16\pi\Gind}\big) = -\frac{1}{16\pi^2}\sum_i A_{1,i}^{(\mathrm{eff})} m_i^2$ has the inverted sign relative to proper-time $\Lambda^2$.
+  confirming both that bare $\Lambda^2$ coefficients are scheme-dependent and that the universal logarithmic running $\mu\frac{\mathrm{d}}{\mathrm{d}\mu}\big(\frac{1}{16\pi\Gind}\big) = -\frac{1}{16\pi^2}\sum_i A_{1,i}^{(\mathrm{eff})} m_i^2$ has the inverted sign relative to proper-time $\Lambda^2$. (Under naive $d$-dimensional vector-rank continuation in standard DREG, $a_{1,R}(P_1) = -\tfrac{1}{3} - \tfrac{\epsilon}{3}$ adds a finite local counterterm shift $+\tfrac{1}{3}\sum m_V^2$ without altering the $1/\epsilon$ pole or logarithmic running.)
 \end{enumerate}
 \end{theorem}
 
@@ -639,21 +639,21 @@ In particular: (i)~a \textbf{massive $\mathcal{N}=1$ vector multiplet} (1 Proca 
 \end{theorem}
 
 \begin{proof}
-Each identity is obtained by summing the field content from Table~\ref{tab:species-d4}: an $\mathcal{N}=1$ chiral multiplet contains $1$ complex scalar ($n=+2$) and $1$ Weyl fermion ($n=-2$); an $\mathcal{N}=1$ massless vector multiplet contains $1$ massless gauge boson ($n=+2$) and $1$ Weyl gaugino ($n=-2$); an $\mathcal{N}=1$ massive vector multiplet (from super-Higgs mechanism, combining a massless vector and a chiral multiplet with $1$ Goldstone eaten) contains $1$ massive Proca vector ($n=+3$), $1$ Dirac fermion ($n=-4$), and $1$ real scalar ($n=+1$), giving $\Str(1) = 3-4+1 = 0$ and $\Aeff = -\tfrac{1}{2} + \tfrac{1}{3} + (\tfrac{1}{6}-\xi) = -\xi$.
+Each identity is obtained by summing the field content from Table~\ref{tab:species-d4}: an $\mathcal{N}=1$ chiral multiplet contains $1$ complex scalar ($n=+2$) and $1$ Weyl fermion ($n=-2$); an $\mathcal{N}=1$ massless vector multiplet contains $1$ massless gauge boson ($n=+2$) and $1$ Weyl gaugino ($n=-2$); an $\mathcal{N}=1$ massive vector multiplet (combining a massive Proca vector in Feynman--Stueckelberg gauge---whose eaten Stueckelberg/Goldstone scalar is minimally coupled as in Proposition~\ref{prop:ghost-proca}(b)---with $1$ Dirac fermion and $1$ physical real scalar of coupling $\xi$) contains $n=+3-4+1=0$ and yields $\Aeff = -\tfrac{1}{2} + \tfrac{1}{3} + (\tfrac{1}{6}-\xi) = -\xi$. (If instead a massless vector and chiral multiplet are summed prior to Higgsing with uniform coupling $\xi$ on both real scalars, the sum equals $-2\xi$.)
 The $\mathcal{N}=2$ hypermultiplet consists of $2$ chiral multiplets; the $\mathcal{N}=2$ vector multiplet of $1$ vector + $1$ chiral; and $\mathcal{N}=4$ SYM of $1$ vector + $3$ chiral multiplets.
 All six rational identities are proved for arbitrary $\xi \in \Q$ in Lean~4 (\texttt{n1\_chiral\_multiplet\_a1} through \texttt{n4\_sym\_multiplet\_a1}) and verified in Suite~4.
 \end{proof}
 
 \begin{theorem}[$\mathcal{N}=1$ SUSY Sign Dichotomy, the $\xi = 1/4$ No-Go Wall, and Exact MSSM Thresholds]
 \label{thm:susy-dichotomy}
-For any $D=4$ $\mathcal{N}=1$ supersymmetric gauge theory with $N_V \ge 0$ massless vector multiplets and $N_C \ge 0$ chiral multiplets sharing non-minimal scalar coupling $\xi$:
+For any $D=4$ $\mathcal{N}=1$ supersymmetric gauge theory in Feynman gauge ($\alpha = 1$) with $N_V \ge 0$ massless vector multiplets and $N_C \ge 0$ chiral multiplets sharing non-minimal scalar coupling $\xi$:
 \begin{equation}
   \Aeff(\mathcal{N}=1; N_V, N_C, \xi) = \frac{(1 - 4\xi) N_C - N_V}{2}.
   \label{eq:n1-general}
 \end{equation}
-Consequently:
+Consequently, in Feynman gauge ($\alpha = 1$):
 \begin{enumerate}[label=(\alph*),leftmargin=1.8em]
-  \item \textbf{(Unconditional $\xi = 1/4$ No-Go Wall)} If $\xi \ge \tfrac{1}{4}$, then $\Aeff(\mathcal{N}=1) \le 0$ for \emph{all} $N_V, N_C \ge 0$ (strictly negative whenever $N_V > 0$ or $\xi > 1/4$ with $N_C > 0$). No $\mathcal{N}=1$ gauge theory with $\xi \ge 1/4$ can induce $\Gind > 0$.
+  \item \textbf{(Feynman-Gauge $\xi = 1/4$ No-Go Wall)} If $\xi \ge \tfrac{1}{4}$, then $\Aeff(\mathcal{N}=1) \le 0$ for \emph{all} $N_V, N_C \ge 0$ (strictly negative whenever $N_V > 0$ or $\xi > 1/4$ with $N_C > 0$). No $\mathcal{N}=1$ gauge theory in Feynman gauge with $\xi \ge 1/4$ can induce $\Gind > 0$. (Outside $\alpha = 1$, massless gauge-boson proper-time coefficients acquire the gauge-fixing artifact $\Aeff(4,\alpha) = (\alpha - 5)/6$ analyzed in~\cite{Eriksson2026HeatKernelGauge}.)
   \item \textbf{(Exact Phase Boundary)} For $N_C > 0$, $\Gind > 0 \iff \xi < \xi_{\mathrm{crit}} \equiv \frac{1}{4}\!\left(1 - \frac{N_V}{N_C}\right)$. At minimal coupling ($\xi=0$), $\Gind > 0 \iff N_C > N_V$ with cancellation on the $\mathcal{N}=2$ ray $N_C = N_V$; at conformal coupling ($\xi=1/6$), $\Gind > 0 \iff N_C > 3 N_V$ with cancellation on the $\mathcal{N}=4$ ray $N_C = 3 N_V$.
   \item \textbf{(Exact MSSM Thresholds)} For the Minimal Supersymmetric Standard Model ($N_V = 12$ for $SU(3)\times SU(2)\times U(1)$, and $N_C = 49 = 3\times 15 + 4$ for three chiral generations plus two Higgs doublets $H_u, H_d$),
   \begin{equation}
@@ -747,7 +747,7 @@ which have the \textbf{exact same mean} $\bar{M}^2 \equiv \int x\,\mathrm{d}\mu_
 
 \begin{theorem}[Karamata--Jensen Convexity Sign Theorem for UV-Finite Induced Gravity]
 \label{thm:karamata}
-Let a spectrum satisfy~\eqref{eq:newton-uv-finite} with $W > 0$ and equal-mean probability measures $\mu_+, \mu_-$ in~\eqref{eq:measures}.
+Let a spectrum satisfy~\eqref{eq:newton-uv-finite} with zero net massless curvature divergence ($\sum_{m_i=0} A_{1,i}^{(\mathrm{eff})} = 0$, e.g.\ no massless species), total positive massive weight $W = \sum_i w_i = \sum_j u_j > 0$, and equal-mean probability measures $\mu_+, \mu_-$ in~\eqref{eq:measures}.
 Define the strictly convex function $\varphi(x) = x \ln x$ on $(0,\infty)$ ($\varphi''(x) = 1/x > 0$). Then:
 \begin{equation}
   \frac{1}{16\pi \Gfin} = \frac{W}{32\pi^2} \left( \int_0^\infty \varphi(x)\,\mathrm{d}\mu_+(x) - \int_0^\infty \varphi(x)\,\mathrm{d}\mu_-(x) \right).

@@ -12,7 +12,7 @@
 \contentsline {subsection}{\numberline {4.2}Ghost Sign Disambiguation and Exact Off-Einstein Proca--Stueckelberg Spin-1}{12}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Massive Expansion and Exact Quadratic-vs.-Logarithmic Sign Inversion}{13}{subsection.4.3}%
 \contentsline {section}{\numberline {5}Supersymmetric Multiplet Ledger and the $\mathcal {N}=1,2,4$ / MSSM Sign Dichotomy}{14}{section.5}%
-\contentsline {section}{\numberline {6}UV-Finite Sakharov--Frolov--Fursaev Induced Gravity: No-Go Theorem, Karamata Convexity Criterion, and Exact All-5-Sum-Rule Witnesses}{16}{section.6}%
+\contentsline {section}{\numberline {6}UV-Finite Sakharov--Frolov--Fursaev Induced Gravity: No-Go Theorem, Karamata Convexity Criterion, and Exact All-5-Sum-Rule Witnesses}{17}{section.6}%
 \contentsline {subsection}{\numberline {6.1}No-Go Theorem and Karamata--Jensen Convexity Sign Criterion}{17}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Softly Broken Massive $\mathcal {N}=1$ Vector Multiplets and All-5-Sum-Rule Exact Integer Witnesses}{18}{subsection.6.2}%
 \contentsline {section}{\numberline {7}Formal Verification Boundary, Reproducibility, and Open Problems}{20}{section.7}%

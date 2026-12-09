@@ -148,7 +148,7 @@ ax2.annotate(r"$u=\frac{8}{7}$ (Witness 2 ratio, $G_{\mathrm{ind}}<0$)", xy=(u_w
 ax2.set_ylim(-0.78, 2.35)
 ax2.set_xlabel(r"Proca-to-fermion splitting ratio $u = \delta_V / \delta_F$")
 ax2.set_ylabel(r"Finite Newton coefficient $\sum_i A_{1,i}^{(\mathrm{eff})} m_i^2 \ln m_i^2$")
-ax2.set_title(r"(b) All-5-Sum-Rule UV-Finite Sign Control ($M_0^2=10, \delta_F=4, \xi=0$)")
+ax2.set_title(r"(b) UV-Finite Sign Control ($M_0^2=10, \delta_F=4, \xi=0$)")
 ax2.legend(loc="upper right", frameon=True, fontsize=7.6)
 
 fig.savefig(FIG_DIR / "fig2_susy_and_uv_finite_phase.pdf")
